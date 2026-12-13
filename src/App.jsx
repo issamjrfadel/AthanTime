@@ -254,7 +254,6 @@ export default function App() {
         onInstallUpdate={() => window.electronAPI?.installUpdate?.()}
         onDownloadUpdate={() => window.electronAPI?.downloadUpdate?.()}
         onOpenChangelog={() => handleOpenSettings('updates')}
-        onOpenExternal={(url) => window.electronAPI?.openExternal?.(url)}
         language={currentLanguage}
       />
 

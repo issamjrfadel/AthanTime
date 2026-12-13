@@ -5,11 +5,11 @@
     "title": "Auto-Update Reliability & UI Polish",
     "titleAr": "تحسين موثوقية التحديث التلقائي والواجهة",
     "changes": [
-      "Fixed Check for Updates feedback and added automatic fallback to GitHub Releases API when update metadata is unavailable",
-      "Fixed GitHub release publishing so all installer assets and release notes publish cleanly to a single release"
+      "Fixed Check for Updates feedback and reliability",
+      "Improved release packaging so all update files and release notes publish cleanly together"
     ],
     "changesAr": [
-      "تحسين استجابة زر التحقق من التحديثات مع دعم التحقق الاحتياطي المباشر عبر GitHub Releases",
+      "تحسين استجابة وموثوقية زر التحقق من التحديثات",
       "تحسين نشر الإصدارات وملاحظات التحديث لضمان وصول التحديثات التلقائية بسلاسة"
     ]
   },
@@ -38,14 +38,14 @@
     "titleAr": "الهوية الجديدة AthanTime والتحديثات التلقائية وسجل التغييرات",
     "changes": [
       "Rebranded application from Noor Athan to AthanTime with automatic settings migration",
-      "Added automatic background updates via GitHub Releases with download progress and one-click Restart to Update",
+      "Added automatic background updates with download progress and one-click Restart to Update",
       "Added version indicator in the titlebar, system tray, and Settings",
       "Added in-app Changelog & Release Notes viewer (offline history plus live notes for incoming updates)",
       "Added Auto-Update toggle and manual Check for Updates in Settings and the system tray"
     ],
     "changesAr": [
       "تحديث اسم التطبيق إلى AthanTime مع نقل تلقائي لكافة إعداداتك السابقة",
-      "إضافة ميزة التحديث التلقائي في الخلفية عبر GitHub Releases مع شريط تقدم وإعادة تشغيل بنقرة واحدة",
+      "إضافة ميزة التحديث التلقائي في الخلفية مع شريط تقدم وإعادة تشغيل بنقرة واحدة",
       "عرض رقم الإصدار الحالي في شريط العنوان وأيقونة النظام والإعدادات",
       "إضافة عارض سجل التغييرات والملاحظات لكل إصدار داخل التطبيق",
       "إضافة خيار تفعيل أو إيقاف التحديث التلقائي وزر التحقق اليدوي من التحديثات"

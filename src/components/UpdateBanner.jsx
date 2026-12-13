@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, RefreshCw, Sparkles, X, ExternalLink, FileText } from 'lucide-react';
+import { Download, RefreshCw, Sparkles, X, FileText } from 'lucide-react';
 
 function formatBytes(bytes) {
   if (!bytes || bytes <= 0) return '';
@@ -13,14 +13,13 @@ export default function UpdateBanner({
   onInstallUpdate,
   onDownloadUpdate,
   onOpenChangelog,
-  onOpenExternal,
   language = 'en'
 }) {
   const [dismissedVersion, setDismissedVersion] = useState(null);
   const [showNotes, setShowNotes] = useState(false);
 
   if (!updateState) return null;
-  const { status, availableVersion, progress, releaseNotes = [], canAutoUpdate, releaseUrl } = updateState;
+  const { status, availableVersion, progress, releaseNotes = [], canAutoUpdate } = updateState;
 
   // Only show banner for actionable or active states
   if (status !== 'downloading' && status !== 'downloaded' && status !== 'available') {
@@ -91,8 +90,8 @@ export default function UpdateBanner({
                   {!canAutoUpdate && (
                     <span className="text-emerald-200/80 hidden sm:inline">
                       {isArabic
-                        ? ' — متاح للتحميل من GitHub Releases.'
-                        : ' — Download the latest release from GitHub.'}
+                        ? ' — يرجى استخدام نسخة المثبّت لتطبيق التحديثات التلقائية.'
+                        : ' — Install the standard Setup version to enable automatic updates.'}
                     </span>
                   )}
                 </div>
@@ -147,17 +146,6 @@ export default function UpdateBanner({
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>{isArabic ? 'تنزيل التحديث' : 'Download Update'}</span>
-              </button>
-            )}
-
-            {status === 'available' && !canAutoUpdate && (
-              <button
-                type="button"
-                onClick={() => onOpenExternal(releaseUrl)}
-                className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-bold shadow transition cursor-pointer"
-              >
-                <ExternalLink className="w-3.5 h-3.5" />
-                <span>{isArabic ? 'تحميل من GitHub' : 'Download from GitHub'}</span>
               </button>
             )}
 

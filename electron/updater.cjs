@@ -68,10 +68,10 @@ function compareSemver(a, b) {
 function formatFriendlyError(err) {
   const msg = String(err?.message || err || 'Unknown update error');
   if (/net::ERR_|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN/i.test(msg)) {
-    return 'Unable to reach GitHub. Please check your internet connection.';
+    return 'Unable to reach the update server. Please check your internet connection.';
   }
   if (/404|Cannot find latest\.yml|No published versions/i.test(msg)) {
-    return 'No published updates found yet on GitHub Releases.';
+    return 'No newer updates are available right now.';
   }
   // Keep error readable without massive stack traces
   return msg.split('\n')[0].slice(0, 180);
@@ -387,7 +387,8 @@ function createAutoUpdater({ getMainWindow, getIconPath, onStateChange, prepareF
       prepareForQuit();
     }
     setImmediate(() => {
-      autoUpdater.quitAndInstall(false, true);
+      // Silent in-place differential update: no setup wizard, automatically relaunches AthanTime
+      autoUpdater.quitAndInstall(true, true);
     });
     return true;
   }

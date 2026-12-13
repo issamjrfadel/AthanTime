@@ -21,7 +21,6 @@ import {
   BookOpen,
   Download,
   Sparkles,
-  ExternalLink,
   CheckCircle2,
   History
 } from 'lucide-react';
@@ -1538,15 +1537,15 @@ export default function SettingsModal({
                     </div>
                     <p className="text-[11px] text-emerald-300/80 mt-1">
                       {updateState?.status === 'checking'
-                        ? isArabic ? 'جاري التحقق من وجود تحديثات على GitHub...' : 'Checking GitHub Releases for updates...'
+                        ? isArabic ? 'جاري التحقق من وجود تحديثات...' : 'Checking for updates...'
                         : updateState?.status === 'downloading'
                           ? isArabic
                             ? `جاري تنزيل الإصدار v${updateState.availableVersion} (${Math.round(updateState.progress?.percent || 0)}%)...`
                             : `Downloading v${updateState.availableVersion} (${Math.round(updateState.progress?.percent || 0)}%)...`
                           : updateState?.status === 'downloaded'
                             ? isArabic
-                              ? `تم تنزيل الإصدار v${updateState.availableVersion}. أعد تشغيل التطبيق لتثبيته.`
-                              : `Version ${updateState.availableVersion} has been downloaded. Restart to install.`
+                              ? `تم تنزيل الإصدار v${updateState.availableVersion}. أعد تشغيل التطبيق للتحديث السريع في الخلفية.`
+                              : `Version ${updateState.availableVersion} is ready. Restart for a quick silent update.`
                             : updateState?.status === 'available'
                               ? isArabic
                                 ? `يتوفر الإصدار الجديد v${updateState.availableVersion}.`
@@ -1556,8 +1555,8 @@ export default function SettingsModal({
                                 : updateState?.lastChecked
                                   ? `${isArabic ? 'آخر تحقق:' : 'Last checked:'} ${new Date(updateState.lastChecked).toLocaleString()}`
                                   : isArabic
-                                    ? 'تحديثات تلقائية عبر GitHub Releases'
-                                    : 'Automatic updates powered by GitHub Releases'}
+                                    ? 'التحديثات التلقائية مفعّلة في الخلفية'
+                                    : 'Automatic background updates enabled'}
                     </p>
                   </div>
 
@@ -1569,7 +1568,7 @@ export default function SettingsModal({
                         className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-bold shadow transition cursor-pointer"
                       >
                         <RefreshCw className="w-3.5 h-3.5" />
-                        <span>{isArabic ? 'إعادة التشغيل والتحديث' : 'Restart & Install'}</span>
+                        <span>{isArabic ? 'إعادة التشغيل والتحديث' : 'Restart & Update'}</span>
                       </button>
                     ) : updateState?.status === 'available' && updateState?.canAutoUpdate ? (
                       <button
@@ -1579,19 +1578,6 @@ export default function SettingsModal({
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>{isArabic ? 'تنزيل التحديث' : 'Download Update'}</span>
-                      </button>
-                    ) : updateState?.status === 'available' && !updateState?.canAutoUpdate ? (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          window.electronAPI?.openExternal?.(
-                            updateState?.releaseUrl || 'https://github.com/issamjrfadel/AthanTime/releases'
-                          )
-                        }
-                        className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-bold shadow transition cursor-pointer"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                        <span>{isArabic ? 'تحميل من GitHub' : 'Download on GitHub'}</span>
                       </button>
                     ) : (
                       <button
@@ -1610,20 +1596,6 @@ export default function SettingsModal({
                         </span>
                       </button>
                     )}
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        window.electronAPI?.openExternal?.(
-                          updateState?.releaseUrl || 'https://github.com/issamjrfadel/AthanTime/releases'
-                        )
-                      }
-                      className="flex items-center gap-1 px-3 py-2 rounded-xl bg-emerald-950/70 hover:bg-emerald-900 border border-emerald-800/60 text-xs font-semibold text-emerald-200 hover:text-white transition cursor-pointer"
-                      title="GitHub Releases"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5 text-amber-400" />
-                      <span>GitHub</span>
-                    </button>
                   </div>
                 </div>
 
@@ -1644,11 +1616,11 @@ export default function SettingsModal({
                   <div className="text-[11px] text-amber-200/90 bg-amber-500/10 border border-amber-400/30 rounded-xl px-3 py-2">
                     {updateState.isPortable
                       ? isArabic
-                        ? 'أنت تستخدم النسخة المحمولة (Portable). يمكن التحقق من التحديثات هنا، ولتفعيل التحديث التلقائي المباشر استخدم نسخة المثبّت (Setup).'
-                        : 'You are running the Portable build. Update checks work here, and installing updates automatically requires the standard Setup installer.'
+                        ? 'أنت تستخدم النسخة المحمولة (Portable). لتفعيل التحديثات التلقائية السريعة استخدم نسخة المثبّت (Setup).'
+                        : 'You are running the Portable build. Use the standard Setup build to enable automatic in-place updates.'
                       : isArabic
-                        ? 'وضع التطوير: التحقق من الإصدارات يتصل بـ GitHub Releases، والتثبيت التلقائي يعمل في النسخة المثبّتة.'
-                        : 'Development mode: checking queries GitHub Releases directly. Automatic in-app installation activates in packaged builds.'}
+                        ? 'وضع التطوير: التثبيت التلقائي يعمل في النسخة المثبّتة.'
+                        : 'Development mode: automatic in-app updates activate in packaged builds.'}
                   </div>
                 )}
               </div>
@@ -1683,7 +1655,7 @@ export default function SettingsModal({
                 />
               </div>
 
-              {/* Pending Update Release Notes (from GitHub) */}
+              {/* Pending Update Release Notes */}
               {updateState?.availableVersion && updateState?.releaseNotes?.length > 0 && (
                 <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/40 space-y-2">
                   <div className="flex items-center justify-between">
