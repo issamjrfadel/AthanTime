@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-arabic: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --color-emerald-950: #041d15;
+  --color-emerald-900: #063527;
+  --color-emerald-800: #0b503c;
+  --color-emerald-700: #0d6b51;
+  --color-emerald-600: #108967;
+  --color-emerald-500: #15ad82;
+  --color-emerald-400: #2dd4a0;
+  --color-emerald-300: #6ee7c1;
+  --color-emerald-200: #a7f3db;
+  --color-emerald-100: #d1faee;
+  --color-emerald-50: #ecfdf7;
+
+  --color-amber-500: #d97706;
+  --color-amber-400: #f59e0b;
+  --color-amber-300: #fcd34d;
+  --color-amber-200: #fde68a;
+
+  --animate-fade-in: fade-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-down: slide-down 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--color-emerald-950);
+  color: var(--color-emerald-100);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Electron titlebar window draggable region */
+.titlebar,
+.app-drag-region {
+  -webkit-app-region: drag;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.no-drag,
+.no-drag * {
+  -webkit-app-region: no-drag;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(4, 29, 21, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 137, 103, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 212, 160, 0.6);
+}
+
+/* Subtle background geometric star / arabesque texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: radial-gradient(#6ee7c1 1px, transparent 1px), radial-gradient(#6ee7c1 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  z-index: 0;
+}
+
+/* Print styling for prayer timetable */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .titlebar, nav, header, button {
+    display: none !important;
+  }
+  table {
+    width: 100% !important;
+    color: black !important;
+    border-collapse: collapse !important;
+  }
+  th, td {
+    border: 1px solid #ddd !important;
+    padding: 6px !important;
+    color: black !important;
+  }
+}
+
+/* Custom Leaflet popup & marker styling */
+.leaflet-popup-content-wrapper {
+  background: #041d15 !important;
+  color: #d1faee !important;
+  border: 1px solid rgba(45, 212, 160, 0.4) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.7) !important;
+  padding: 4px !important;
+}
+
+.leaflet-popup-tip {
+  background: #041d15 !important;
+  border: 1px solid rgba(45, 212, 160, 0.4) !important;
+}
+
+.leaflet-popup-close-button {
+  color: #6ee7c1 !important;
+  padding: 6px !important;
+}
+
+.leaflet-container {
+  font-family: inherit !important;
+  background-color: #041d15 !important;
+}
+
+/* Pulsing radar ring for user position */
+@keyframes user-pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.user-marker-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.5);
+  animation: user-pulse-ring 2s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+  pointer-events: none;
+}
+

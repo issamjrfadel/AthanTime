@@ -1,0 +1,116 @@
+{
+  "name": "athantime",
+  "version": "1.1.3",
+  "description": "Cross-platform Islamic Prayer Times & Adhan Desktop Application for Windows, Linux, and macOS",
+  "main": "electron/main.cjs",
+  "author": {
+    "name": "Issam Fadel",
+    "email": "IssamJrFadel@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/issamjrfadel/AthanTime.git"
+  },
+  "homepage": "https://github.com/issamjrfadel/AthanTime#readme",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:tools": "powershell -Command \"& 'C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe' /nologo /optimize+ /platform:x64 /out:tools\\audio-muter.exe tools\\audio-muter.cs\"",
+    "preview": "vite preview",
+    "start": "electron .",
+    "desktop": "npm run build && electron .",
+    "pack:win": "npm run build:tools && npm run build && electron-builder --win",
+    "publish:win": "npm run build:tools && npm run build && electron-builder --win --publish always",
+    "release": "node scripts/release.mjs",
+    "pack:linux": "npm run build && electron-builder --linux",
+    "pack:mac": "npm run build && electron-builder --mac",
+    "pack:all": "npm run build && electron-builder -mwl",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "adhan": "^4.4.6",
+    "electron-updater": "^6.8.11",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.51.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "autoprefixer": "^10.6.1",
+    "electron": "^44.5.1",
+    "electron-builder": "^26.15.3",
+    "postcss": "^8.5.28",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.3.2"
+  },
+  "build": {
+    "appId": "com.issamjrfadel.athantime",
+    "productName": "AthanTime",
+    "copyright": "Copyright © 2026 AthanTime",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "issamjrfadel",
+        "repo": "AthanTime",
+        "releaseType": "release"
+      }
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "asarUnpack": [
+      "**/audio/**",
+      "dist/audio/**",
+      "public/audio/**"
+    ],
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "public/**/*",
+      "tools/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "tools/audio-muter.exe",
+        "to": "tools/audio-muter.exe"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "public/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AthanTime",
+      "deleteAppDataOnUninstall": false
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.lifestyle",
+      "icon": "public/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "tar.gz"
+      ],
+      "category": "Utility",
+      "icon": "public/icon.png"
+    }
+  }
+}

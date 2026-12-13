@@ -1,0 +1,69 @@
+name: Build & Publish AthanTime Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing version tag to publish (leave empty to use package.json version)'
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    name: Build & Publish Windows Installer
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository (SHA-256 compatible)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ref = "${{ inputs.tag || github.ref_name }}"
+          git -c advice.detachedHead=false clone --depth 1 --branch $ref "https://x-access-token:${env:GH_TOKEN}@github.com/${{ github.repository }}.git" .
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compile audio-muter helper
+        run: npm run build:tools
+
+      - name: Build frontend bundle
+        run: npm run build
+
+      - name: Create GitHub Release with changelog notes
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
+          $version = $pkg.version
+          $tag = "v$version"
+          $changelog = Get-Content CHANGELOG.md -Raw
+          $pattern = "(?ms)^## \[$([regex]::Escape($version))\][^\r\n]*\r?\n(.*?)(?=^## \[|\z)"
+          $match = [regex]::Match($changelog, $pattern)
+          $body = if ($match.Success) { $match.Groups[1].Value.Trim() } else { "Release AthanTime v$version" }
+          $bodyFile = Join-Path $env:RUNNER_TEMP "release-notes.md"
+          Set-Content -Path $bodyFile -Value $body -Encoding UTF8
+
+          # Pre-create the release so electron-builder's parallel asset uploads
+          # all attach to one single release instead of racing to create duplicates.
+          gh release view $tag --repo "${{ github.repository }}" *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --repo "${{ github.repository }}" --title "AthanTime v$version" --notes-file $bodyFile
+          }
+
+      - name: Build & publish Windows installer to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx electron-builder --win --publish always
