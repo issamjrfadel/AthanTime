@@ -2,6 +2,11 @@
 
 All notable changes to **AthanTime** are documented in this file.
 
+## [1.1.4] - 2026-12-13
+### Silent In-Place Updates
+- Updates now apply silently in place with differential downloads and no installer wizard
+- Removed external GitHub links and branding from the in-app interface
+
 ## [1.1.3] - 2026-12-13
 ### Auto-Update Reliability & UI Polish
 - Fixed Check for Updates feedback and added automatic fallback to GitHub Releases API when update metadata is unavailable
