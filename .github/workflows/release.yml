@@ -56,11 +56,13 @@ jobs:
           $bodyFile = Join-Path $env:RUNNER_TEMP "release-notes.md"
           Set-Content -Path $bodyFile -Value $body -Encoding UTF8
 
-          # Pre-create the release so electron-builder's parallel asset uploads
-          # all attach to one single release instead of racing to create duplicates.
+          # Pre-create as a DRAFT release so:
+          # 1. electron-builder's parallel uploads all attach to one release (no duplicates)
+          # 2. Users never see an incomplete release before latest.yml finishes uploading
+          # 3. electron-builder (releaseType: "release") publishes it once all assets are uploaded
           gh release view $tag --repo "${{ github.repository }}" *> $null
           if ($LASTEXITCODE -ne 0) {
-            gh release create $tag --repo "${{ github.repository }}" --title "AthanTime v$version" --notes-file $bodyFile
+            gh release create $tag --draft --repo "${{ github.repository }}" --title "AthanTime v$version" --notes-file $bodyFile
           }
 
       - name: Build & publish Windows installer to GitHub Releases

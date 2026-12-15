@@ -238,8 +238,12 @@ function createAutoUpdater({ getMainWindow, getIconPath, onStateChange, prepareF
     }
 
     if (isNoReleasesYet) {
-      // Fall back to GitHub Releases API so users still see if a newer release exists
-      checkViaGitHubApi({ manual: true, disableInAppDownload: true });
+      updateState({
+        status: 'error',
+        progress: null,
+        error: 'Update files are still being published. Please click Check for Updates again in a moment.',
+        lastChecked: new Date().toISOString()
+      });
       return;
     }
 
