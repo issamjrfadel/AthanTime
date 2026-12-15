@@ -60,30 +60,33 @@ export default function PostAdhanDua({ language = 'en' }) {
 
       {/* Arabic Script */}
       <div className="p-6 rounded-2xl bg-emerald-900/40 border border-amber-400/30 text-center">
-        <p className="font-arabic text-2xl md:text-3xl text-amber-200 leading-loose tracking-wide dir-rtl" dir="rtl">
+        <p className="font-calligraphy text-2xl md:text-3xl text-amber-200 leading-loose dir-rtl" dir="rtl">
           اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ
         </p>
       </div>
 
-      {/* Transliteration */}
-      <div className="space-y-1">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-          {isArabic ? 'اللفظ بالحروف اللاتينية' : 'Transliteration'}
-        </h4>
-        <p className="text-sm italic text-emerald-100/90 leading-relaxed font-serif">
-          "Allāhumma Rabba hādhihid-da‘wati-t-tāmma, waṣ-ṣalātil-qā’imah, āti Muḥammadan al-wasīlata wal-faḍīlah, wab‘athhu maqāman maḥmūdan-illadhī wa‘adtah."
-        </p>
-      </div>
+      {/* Transliteration & English Translation (shown in English mode) */}
+      {!isArabic && (
+        <>
+          <div className="space-y-1">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+              Transliteration
+            </h4>
+            <p className="text-sm italic text-emerald-100/90 leading-relaxed font-serif">
+              "Allāhumma Rabba hādhihid-da‘wati-t-tāmma, waṣ-ṣalātil-qā’imah, āti Muḥammadan al-wasīlata wal-faḍīlah, wab‘athhu maqāman maḥmūdan-illadhī wa‘adtah."
+            </p>
+          </div>
 
-      {/* Translation */}
-      <div className="space-y-1">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-amber-300">
-          {isArabic ? 'المعنى بالإنجليزية' : 'English Translation'}
-        </h4>
-        <p className="text-sm text-emerald-200/90 leading-relaxed">
-          "O Allah, Lord of this perfect call and of the regular prayer which is going to be established! Kindly endow Muhammad with the right of intercession and eminence, and raise him to the praised position which You have promised him."
-        </p>
-      </div>
+          <div className="space-y-1">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-amber-300">
+              English Translation
+            </h4>
+            <p className="text-sm text-emerald-200/90 leading-relaxed">
+              "O Allah, Lord of this perfect call and of the regular prayer which is going to be established! Kindly endow Muhammad with the right of intercession and eminence, and raise him to the praised position which You have promised him."
+            </p>
+          </div>
+        </>
+      )}
 
       {/* Hadith Benefit / Virtue */}
       <div className="p-4 rounded-xl bg-emerald-900/30 border border-emerald-800/40 flex items-start gap-3">
@@ -92,7 +95,7 @@ export default function PostAdhanDua({ language = 'en' }) {
           {isArabic ? (
             <>
               <span className="font-bold text-amber-300">فضل هذا الدعاء: </span>
-              قال رسول الله ﷺ: <span className="font-arabic font-semibold">«مَنْ قَالَ حِينَ يَسْمَعُ النِّدَاءَ: اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلاَةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ، حَلَّتْ لَهُ شَفَاعَتِي يَوْمَ الْقِيَامَةِ»</span>.
+              قال رسول الله ﷺ: <span className="font-calligraphy text-sm text-amber-100 font-semibold">«مَنْ قَالَ حِينَ يَسْمَعُ النِّدَاءَ: اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلاَةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ، حَلَّتْ لَهُ شَفَاعَتِي يَوْمَ الْقِيَامَةِ»</span>.
               <span className="block mt-1 text-[11px] text-emerald-400/70 font-semibold">[صحيح البخاري ٦١٤]</span>
             </>
           ) : (

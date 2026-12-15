@@ -79,20 +79,29 @@ export default function CountdownHero({ prayerInfo, settings, hijriInfo, languag
           <div className="pt-2">
             <div className="flex items-center justify-center md:justify-start gap-2 text-emerald-400 text-xs font-medium uppercase tracking-wider">
               <Clock className="w-3.5 h-3.5 text-amber-400" />
-              <span>{isArabic ? 'الوقت المتبقي للأذان' : 'Next Prayer in'}</span>
+              <span>
+                {isArabic
+                  ? nextPrayer.id === 'sunrise'
+                    ? 'الوقت المتبقي للشروق'
+                    : 'الوقت المتبقي للصلاة القادمة'
+                  : 'Next Prayer in'}
+              </span>
             </div>
             <div className="flex items-baseline gap-3 mt-1">
               <h1 className="text-3xl md:text-5xl font-black text-white tracking-tight">
                 {isArabic ? nextPrayer.arabicName : nextPrayer.name}
               </h1>
-              <span className="text-2xl md:text-3xl font-bold font-arabic text-amber-400">
-                {isArabic ? nextPrayer.name : nextPrayer.arabicName}
-              </span>
+              {!isArabic && (
+                <span className="text-2xl md:text-3xl font-bold font-calligraphy text-amber-400">
+                  {nextPrayer.arabicName}
+                </span>
+              )}
             </div>
             <p className="text-sm text-emerald-300/90 mt-1 font-medium">
               {isArabic ? (
                 <>
-                  الأذان في <span className="font-bold text-white">{timeFormatted}</span> • حالياً في وقت{' '}
+                  {nextPrayer.id === 'sunrise' ? 'موعد الشروق' : 'موعد الأذان'}{' '}
+                  <span className="font-bold text-white">{timeFormatted}</span> • الوقت الحالي:{' '}
                   <span className="text-amber-300 font-semibold">{currentPrayer?.arabicName || 'الليل'}</span>
                 </>
               ) : (
@@ -152,11 +161,11 @@ export default function CountdownHero({ prayerInfo, settings, hijriInfo, languag
           {/* Quick Adhan Test Button */}
           <button
             onClick={handlePlayAdhanPreview}
-            className="mt-4 flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-800/80 hover:bg-emerald-700 text-xs font-semibold text-emerald-100 hover:text-white border border-emerald-600/50 transition shadow-md"
-            title={isArabic ? 'معاينة الأذان القادم' : 'Preview Adhan for next prayer'}
+            className="mt-4 flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-800/80 hover:bg-emerald-700 text-xs font-semibold text-emerald-100 hover:text-white border border-emerald-600/50 transition shadow-md cursor-pointer"
+            title={isArabic ? 'الاستماع لصوت الأذان' : 'Preview Adhan for next prayer'}
           >
             <Play className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-            <span>{isArabic ? 'معاينة أذان الصلاة القادمة' : 'Preview Next Adhan'}</span>
+            <span>{isArabic ? 'الاستماع للأذان' : 'Preview Next Adhan'}</span>
           </button>
         </div>
       </div>
@@ -165,7 +174,7 @@ export default function CountdownHero({ prayerInfo, settings, hijriInfo, languag
       <div className="mt-6 pt-4 border-t border-emerald-800/40">
         <div className="flex items-center justify-between text-xs text-emerald-300/80 mb-1.5 font-medium">
           <span>{isArabic ? (currentPrayer?.arabicName || 'الصلاة السابقة') : (currentPrayer?.name || 'Previous Prayer')}</span>
-          <span>{isArabic ? `${toArabicDigits(Math.round(effectiveProgress))}٪ مضى` : `${Math.round(effectiveProgress)}% elapsed`}</span>
+          <span>{isArabic ? `انقضى ${toArabicDigits(Math.round(effectiveProgress))}٪` : `${Math.round(effectiveProgress)}% elapsed`}</span>
           <span>{isArabic ? nextPrayer.arabicName : nextPrayer.name}</span>
         </div>
         <div className="w-full h-2.5 rounded-full bg-emerald-950 border border-emerald-800/50 overflow-hidden p-0.5">

@@ -99,8 +99,17 @@ export default function Titlebar({
             className="w-7 h-7 rounded-lg shadow-md shadow-emerald-950/60 ring-1 ring-amber-400/25 object-cover"
           />
           <div className="flex items-baseline gap-2">
-            <span className="font-semibold text-sm tracking-wide text-amber-200">ATHANTIME</span>
-            <span className="text-[11px] text-emerald-400/80 hidden sm:inline font-arabic">وقت الأذان</span>
+            {language === 'ar' ? (
+              <>
+                <span className="font-bold text-sm text-amber-200 font-arabic">وقت الأذان</span>
+                <span className="text-[11px] text-emerald-400/80 hidden sm:inline tracking-wide">AthanTime</span>
+              </>
+            ) : (
+              <>
+                <span className="font-semibold text-sm tracking-wide text-amber-200">ATHANTIME</span>
+                <span className="text-[11px] text-emerald-400/80 hidden sm:inline font-arabic">وقت الأذان</span>
+              </>
+            )}
           </div>
         </div>
 
@@ -173,7 +182,7 @@ export default function Titlebar({
         <button
           onClick={toggleMute}
           title={isMuted ? (language === 'ar' ? 'الصوت مكتوم (انقر لإلغاء الكتم)' : 'Muted (Click to unmute)') : (language === 'ar' ? 'الصوت مفعّل (انقر للكتم)' : 'Audio active (Click to mute)')}
-          className="p-1.5 rounded hover:bg-emerald-800/60 text-emerald-300 hover:text-amber-300 transition mr-1 cursor-pointer"
+          className="p-1.5 rounded hover:bg-emerald-800/60 text-emerald-300 hover:text-amber-300 transition me-1 cursor-pointer"
         >
           {isMuted ? <VolumeX className="w-4 h-4 text-red-400 pointer-events-none" /> : <Volume2 className="w-4 h-4 pointer-events-none" />}
         </button>
@@ -197,7 +206,7 @@ export default function Titlebar({
             <button
               onClick={handleClose}
               className="p-1.5 rounded hover:bg-red-600 text-emerald-300 hover:text-white transition cursor-pointer"
-              title={language === 'ar' ? 'إغلاق (يصغّر في الخلفية)' : 'Close (Minimizes to tray if configured)'}
+              title={language === 'ar' ? 'إغلاق (التصغير إلى شريط المهام)' : 'Close (Minimizes to tray if configured)'}
             >
               <X className="w-3.5 h-3.5 pointer-events-none" />
             </button>

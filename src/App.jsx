@@ -46,6 +46,8 @@ export default function App() {
   useEffect(() => {
     latestSettingsRef.current = settings;
     saveSettings(settings);
+    document.documentElement.dataset.fontSize = settings?.app?.fontSize || 'normal';
+    document.documentElement.lang = settings?.app?.language === 'ar' ? 'ar' : 'en';
     if (window.electronAPI?.setMuteOtherAudio) {
       window.electronAPI.setMuteOtherAudio(Boolean(settings?.audio?.muteOtherAudio));
     }

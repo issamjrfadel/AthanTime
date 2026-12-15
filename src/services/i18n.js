@@ -206,18 +206,18 @@ export const TRANSLATIONS = {
     // App
     appName: 'وقت الأذان',
     appSubtitle: 'AthanTime',
-    loading: 'جاري التحميل...',
+    loading: 'جارٍ التحميل...',
 
     // Nav
     navToday: 'اليوم',
-    navCalendar: 'جدول الصلوات',
+    navCalendar: 'الجدول الشهري',
     navQibla: 'اتجاه القبلة',
     navDhikr: 'الأذكار والأدعية',
     navSettings: 'الإعدادات',
 
     // Countdown Hero
     timeUntil: 'الوقت المتبقي حتى صلاة',
-    nowInPrayer: 'الآن وقت صلاة',
+    nowInPrayer: 'الوقت الحالي',
     currentPrayer: 'الصلاة الحالية',
     nextPrayer: 'الصلاة القادمة',
     hours: 'ساعة',
@@ -225,7 +225,7 @@ export const TRANSLATIONS = {
     seconds: 'ثانية',
     todayIslamicDate: 'التاريخ الهجري',
     nextPrayerLabel: 'الصلاة القادمة',
-    timePassed: 'مضى على دخول الوقت',
+    timePassed: 'الوقت المنقضي',
 
     // Prayer Names
     fajr: 'الفجر',
@@ -236,129 +236,129 @@ export const TRANSLATIONS = {
     isha: 'العشاء',
 
     // Night Timings
-    nightTimings: 'مواقيت النوافل وقيام الليل:',
+    nightTimings: 'أوقات الليل والقيام:',
     islamicMidnight: 'منتصف الليل الشرعي:',
     tahajjudTime: 'الثلث الأخير من الليل (التهجد):',
-    noAdhanSunrise: 'لا أذان لصلاة الشروق',
+    noAdhanSunrise: 'لا أذان لوقت الشروق',
 
     // Audio Modes
     fullAdhan: 'أذان كامل',
     takbirOnly: 'تكبير فقط',
-    beepOnly: 'تنبيه خفيف',
+    beepOnly: 'تنبيه هادئ',
     silent: 'إشعار صامت',
-    off: 'معطل',
-    cycleModeTooltip: 'انقر لتغيير نمط الصوت: أذان كامل -> تكبير -> تنبيه خفيف -> صامت -> معطل',
+    off: 'معطّل',
+    cycleModeTooltip: 'انقر لتبديل نمط التنبيه: أذان كامل ← تكبير فقط ← تنبيه هادئ ← صامت ← معطّل',
     play: 'تشغيل',
     stop: 'إيقاف',
     playingNow: 'الأذان يُرفع الآن',
 
     // Hadith of the Day
     hadithOfTheDay: 'حديث اليوم',
-    hadithPropheticGuidance: 'من مشكاة النبوة',
+    hadithPropheticGuidance: 'من السنة النبوية الشريفة',
     hadithNext: 'حديث آخر',
-    hadithCopy: 'نسخ الحديث',
-    hadithCopied: 'تم النسخ!',
-    hadithViewOnSunnah: 'عرض في Sunnah.com',
-    hadithNarratedBy: 'عن',
+    hadithCopy: 'نسخ',
+    hadithCopied: 'تم النسخ',
+    hadithViewOnSunnah: 'عرض على Sunnah.com',
+    hadithNarratedBy: 'رواه',
     hadithGrade: 'الدرجة:',
 
     // Qibla
-    qiblaCompass: 'اتجاه القبلة الشريفة',
-    qiblaGreatCircle: 'خط القبلة المباشر نحو الكعبة المشرفة',
-    bearing: 'الاتجاه',
+    qiblaCompass: 'اتجاه القبلة',
+    qiblaGreatCircle: 'الخط المباشر نحو الكعبة المشرفة',
+    bearing: 'زاوية القبلة',
     distance: 'المسافة',
     km: 'كم',
     mi: 'ميل',
     jumuaMubarak: 'جمعة مباركة',
-    ayyamAlBeed: 'صيام الأيام البيض',
+    ayyamAlBeed: 'الأيام البيض',
     dismiss: 'إغلاق',
     qiblaBearing: 'زاوية القبلة',
     qiblaDistance: 'المسافة إلى مكة المكرمة',
-    qiblaSatellite: 'قمر صناعي',
-    qiblaStreets: 'خريطة الشوارع',
+    qiblaSatellite: 'أقمار صناعية',
+    qiblaStreets: 'الشوارع',
     holyKaaba: 'الكعبة المشرفة',
-    openGoogleQiblaFinder: 'فتح محدد القبلة من Google',
+    openGoogleQiblaFinder: 'محدّد القبلة من Google',
     facingHolyKaaba: 'التوجه نحو الكعبة المشرفة',
-    fromLocation: 'من',
-    qiblaHeading: 'اتجاه خط القبلة',
-    howToFindQibla: 'طريقة تحديد القبلة:',
-    qiblaInstructionText: 'اتبع الخط الذهبي الممتد من موقعك عبر الشارع والمباني متجهاً مباشرة إلى الكعبة المشرفة.',
-    recenterOnMe: 'إعادة التمركز على موقعي',
-    myStreet: 'شارعي',
+    fromLocation: 'من موقعك:',
+    qiblaHeading: 'اتجاه القبلة',
+    howToFindQibla: 'كيفية تحديد القبلة:',
+    qiblaInstructionText: 'اتبع الخط الذهبي الممتد من موقعك عبر الشارع والمباني نحو الكعبة المشرفة.',
+    recenterOnMe: 'العودة لموقعي',
+    myStreet: 'موقعي',
     fullRoute: 'المسار الكامل',
     kaaba: 'الكعبة',
-    mapView: 'خريطة القبلة',
-    compassDial: 'قرص البوصلة',
+    mapView: 'الخريطة (خط القبلة)',
+    compassDial: 'البوصلة',
     legendLocation: 'موقعك الحالي',
     legendQiblaLine: 'خط القبلة الذهبي',
     legendKaaba: 'الكعبة المشرفة (مكة المكرمة)',
-    legendPanHint: 'انقر واسحب للتحريك • استخدم العجلة للتكبير',
-    approxIpBanner: 'موقع تقريبي عبر مزود الإنترنت • حدد عنوانك الدقيق',
+    legendPanHint: 'اسحب لتحريك الخريطة • استخدم العجلة للتكبير والتصغير',
+    approxIpBanner: 'موقع تقريبي • أدخل عنوانك الدقيق',
 
     // Dhikr & Dua
     dhikrTitle: 'الأذكار والتسبيح',
     dhikrCount: 'العدد',
-    dhikrReset: 'إعادة ضبط',
+    dhikrReset: 'تصفير',
     dhikrCompleted: 'اكتمل العدد!',
     postAdhanDuaTitle: 'دعاء ما بعد الأذان',
     playDuaAudio: 'استماع للدعاء',
     stopDuaAudio: 'إيقاف الصوت',
     digitalTasbeeh: 'المسبحة الإلكترونية',
-    postAdhanDuaTab: 'دعاء بعد الأذان وفضائله',
+    postAdhanDuaTab: 'دعاء ما بعد الأذان',
     selectAdhkar: 'اختر الذكر',
     targetLabel: 'الهدف:',
-    freeTarget: 'حر',
+    freeTarget: 'مفتوح',
     tapToCount: 'اضغط للتسبيح',
     ofTarget: 'من',
-    totalLifetime: 'المجموع:',
+    totalLifetime: 'الإجمالي:',
     supplicationUponAdhan: 'الدعاء المأثور عند سماع الأذان',
     listenDua: 'استماع للدعاء',
     stopRecitation: 'إيقاف التلاوة',
-    transliteration: 'اللفظ بالحروف اللاتينية',
+    transliteration: 'النطق بالحروف اللاتينية',
     englishTranslation: 'الترجمة الإنجليزية',
     virtueOfDua: 'فضل هذا الدعاء:',
 
     // Calendar
     exportCsv: 'تصدير CSV',
     printSchedule: 'طباعة',
-    timetableFor: 'جدول مواقيت الصلاة لمدينة',
-    dateCol: 'التاريخ',
-    hijriCol: 'الهجري',
-    todayLegend: 'اليوم الحالي',
-    fridayLegend: 'يوم الجمعة المباركة',
-    whiteDaysLegend: 'صيام الأيام البيض (١٣، ١٤، ١٥ هـ)',
+    timetableFor: 'مواقيت الصلاة في',
+    dateCol: 'التاريخ الميلادي',
+    hijriCol: 'التاريخ الهجري',
+    todayLegend: 'اليوم',
+    fridayLegend: 'يوم الجمعة',
+    whiteDaysLegend: 'الأيام البيض (١٣، ١٤، ١٥ هـ)',
 
     // Settings
-    settingsTitle: 'الإعدادات والتخصيص',
+    settingsTitle: 'الإعدادات',
     tabLocation: 'الموقع',
-    tabMethod: 'طريقة الحساب',
-    tabAudio: 'الأذان والصوتيات',
+    tabMethod: 'الحساب',
+    tabAudio: 'الأذان والصوت',
     tabReminders: 'التنبيهات',
-    tabAdjustments: 'تعديل الدقائق',
+    tabAdjustments: 'تعديل التوقيت',
     tabPreferences: 'التفضيلات',
 
     // Location Settings
     currentLocation: 'الموقع الحالي',
     autoFillAddressTitle: 'تحديد الموقع بالعنوان أو الرمز البريدي',
-    autoFillAddressDesc: 'أدخل اسم الشارع، أو الرمز البريدي، أو المعلم لجلب إحداثيات GPS الدقيقة',
-    addressPlaceholder: 'مثال: 100 Main St، اسم المدينة، الرمز البريدي...',
+    autoFillAddressDesc: 'أدخل اسم الشارع أو الرمز البريدي أو أقرب معلم لجلب الإحداثيات الدقيقة',
+    addressPlaceholder: 'مثال: اسم الشارع، المدينة، الرمز البريدي...',
     applyAddress: 'تطبيق',
     clearAddress: 'حذف العنوان',
     preciseGps: 'تحديد دقيق (GPS)',
-    locating: 'جاري التحديد...',
-    approxByIp: 'تقريبي عبر الإنترنت',
-    detecting: 'جاري البحث...',
-    pasteCoords: 'لصق إحداثيات مباشرة',
-    unverifiedIp: '⚠️ موقع تقريبي بالإنترنت',
-    verifiedAddress: '✓ عنوان شارع مؤكد',
-    deviceGps: '✓ جهاز GPS دقيق',
+    locating: 'جارٍ التحديد...',
+    approxByIp: 'تحديد تلقائي (تقريبي)',
+    detecting: 'جارٍ البحث...',
+    pasteCoords: 'لصق الإحداثيات مباشرة',
+    unverifiedIp: '⚠️ موقع تقريبي (IP)',
+    verifiedAddress: '✓ عنوان مؤكد',
+    deviceGps: '✓ موقع دقيق (GPS)',
     customLoc: '✓ موقع مخصص',
     recommended: 'موصى به',
 
     // Calculation Method
     calcMethodTitle: 'طريقة حساب مواقيت الصلاة',
     madhabTitle: 'المذهب الفقهي (صلاة العصر)',
-    highLatTitle: 'قاعدة المناطق ذات خطوط العرض العالية',
+    highLatTitle: 'تعديل المناطق ذات خطوط العرض العالية',
 
     // Audio Settings
     reciterTitle: 'اختيار المؤذن للصلوات',
@@ -367,29 +367,29 @@ export const TRANSLATIONS = {
     testAudio: 'تجربة الصوت',
     autoPlayDuaAfterAdhan: 'تشغيل دعاء ما بعد الأذان تلقائياً بعد انتهاء الأذان',
     muteOtherAudioTitle: 'كتم أصوات الحاسوب الأخرى أثناء الأذان',
-    muteOtherAudioDesc: 'كتم أصوات المتصفحات والموسيقى والبرامج والوسائط الأخرى مؤقتاً أثناء رفع الأذان، واستعادتها تلقائياً فور انتهائه.',
+    muteOtherAudioDesc: 'كتم أصوات المتصفحات والموسيقى والبرامج الأخرى مؤقتاً أثناء الأذان، واستعادتها تلقائياً عند انتهائه.',
 
     // Reminders
     preAdhanTitle: 'تنبيه قبل دخول وقت الصلاة',
-    iqamahTitle: 'تنبيه وقت الإقامة',
-    disabled: 'معطل',
-    minutesBefore: 'دقائق قبل الوقت',
-    minutesAfter: 'دقائق بعد الأذان',
+    iqamahTitle: 'تنبيه إقامة الصلاة',
+    disabled: 'معطّل',
+    minutesBefore: 'قبل الأذان',
+    minutesAfter: 'بعد الأذان',
 
     // Preferences
     timeFormat: 'تنسيق الوقت',
-    is24Hour: 'استخدام نظام 24 ساعة (14:30 بدلاً من 2:30 م)',
-    systemStartup: 'تشغيل التطبيق تلقائياً مع بدء تشغيل الجهاز',
-    systemStartupDesc: 'تشغيل AthanTime تلقائياً في الخلفية عند إقلاع Windows أو Mac أو Linux',
+    is24Hour: 'استخدام نظام ٢٤ ساعة (١٤:٣٠ بدلاً من ٢:٣٠ م)',
+    systemStartup: 'التشغيل التلقائي مع بدء تشغيل الجهاز',
+    systemStartupDesc: 'تشغيل التطبيق تلقائياً في الخلفية عند إقلاع الجهاز',
     bismillahStartup: 'تشغيل البسملة عند بدء التشغيل',
-    bismillahStartupDesc: 'تشغيل تلاوة "بسم الله الرحمن الرحيم" بصوت ندي عند تشغيل الجهاز أو التطبيق',
-    testStartupAudio: 'استماع للبسملة',
+    bismillahStartupDesc: 'تلاوة «بسم الله الرحمن الرحيم» عند تشغيل التطبيق',
+    testStartupAudio: 'تجربة البسملة',
     languageSetting: 'لغة التطبيق',
     languageSettingDesc: 'التبديل بين اللغتين العربية والإنجليزية',
     showHadithSetting: 'عرض حديث اليوم',
-    showHadithDesc: 'إظهار درر من السنة النبوية الشريفة على الشاشة الرئيسية',
+    showHadithDesc: 'عرض حديث نبوي شريف يومياً على الشاشة الرئيسية',
     sunnahApiKeySetting: 'مفتاح Sunnah.com API (اختياري)',
-    sunnahApiKeyPlaceholder: 'أدخل مفتاح Sunnah.com API الخاص بك إن وجد',
+    sunnahApiKeyPlaceholder: 'أدخل مفتاح Sunnah.com API إن وجد',
 
     // General
     saveChanges: 'حفظ التغييرات',
@@ -400,6 +400,34 @@ export const TRANSLATIONS = {
     error: 'خطأ'
   }
 };
+
+/**
+ * Proper Arabic pluralization for minutes (1: دقيقة واحدة, 2: دقيقتان, 3-10: دقائق, 11+: دقيقة)
+ */
+export function formatArabicMinutes(mins) {
+  const n = Math.abs(Math.round(Number(mins) || 0));
+  const arDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  const arNum = String(n).replace(/[0-9]/g, (d) => arDigits[Number(d)]);
+  if (n === 1) return 'دقيقة واحدة';
+  if (n === 2) return 'دقيقتين';
+  if (n >= 3 && n <= 10) return `${arNum} دقائق`;
+  return `${arNum} دقيقة`;
+}
+
+/**
+ * Proper Arabic pluralization for day offset (-2..+2)
+ */
+export function formatArabicDayOffset(offset) {
+  const n = Math.round(Number(offset) || 0);
+  const arDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  const toAr = (v) => String(v).replace(/[0-9]/g, (d) => arDigits[Number(d)]);
+  if (n === 0) return '٠ أيام';
+  const sign = n > 0 ? '+' : '−';
+  const abs = Math.abs(n);
+  if (abs === 1) return `${sign}${toAr(1)} يوم`;
+  if (abs === 2) return `${sign}${toAr(2)} يومان`;
+  return `${sign}${toAr(abs)} أيام`;
+}
 
 /**
  * Translation helper function

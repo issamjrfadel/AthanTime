@@ -68,9 +68,11 @@ export default function HadithOfTheDay({ language = 'en', apiKey = '' }) {
               <h3 className="text-sm md:text-base font-bold text-white tracking-wide">
                 {t('hadithOfTheDay', language)}
               </h3>
-              <span className="text-[11px] font-semibold text-amber-300/90 bg-amber-500/15 px-2 py-0.5 rounded-full border border-amber-500/30 font-arabic">
-                حديث اليوم
-              </span>
+              {!isArabic && (
+                <span className="text-[11px] font-semibold text-amber-300/90 bg-amber-500/15 px-2 py-0.5 rounded-full border border-amber-500/30 font-arabic">
+                  حديث اليوم
+                </span>
+              )}
             </div>
             <span className="text-[11px] text-emerald-300/80">
               {t('hadithPropheticGuidance', language)}
@@ -123,18 +125,20 @@ export default function HadithOfTheDay({ language = 'en', apiKey = '' }) {
             {/* Arabic Matn */}
             <div
               dir="rtl"
-              className="text-right font-arabic text-base md:text-lg lg:text-xl leading-relaxed md:leading-loose text-amber-100 font-semibold selection:bg-amber-500/30 selection:text-white"
+              className="text-right font-calligraphy text-lg md:text-xl lg:text-2xl leading-loose text-amber-100 font-semibold selection:bg-amber-500/30 selection:text-white"
             >
               {hadith.arabic}
             </div>
 
-            {/* English Translation */}
-            <div
-              dir="ltr"
-              className="text-left text-xs md:text-sm text-emerald-100/90 leading-relaxed font-sans border-l-2 border-amber-400/50 pl-3 py-0.5"
-            >
-              "{hadith.english}"
-            </div>
+            {/* English Translation (shown in English mode) */}
+            {!isArabic && (
+              <div
+                dir="ltr"
+                className="text-left text-xs md:text-sm text-emerald-100/90 leading-relaxed font-sans border-l-2 border-amber-400/50 pl-3 py-0.5"
+              >
+                "{hadith.english}"
+              </div>
+            )}
 
             {/* Attribution & Reference Footer */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emerald-800/30 text-[11px] text-emerald-300/80">
@@ -142,7 +146,9 @@ export default function HadithOfTheDay({ language = 'en', apiKey = '' }) {
                 <span className="text-amber-300/90 font-medium">
                   {t('hadithNarratedBy', language)}:
                 </span>
-                <span className="text-white font-medium">{hadith.narrator}</span>
+                <span className="text-white font-medium">
+                  {isArabic ? (hadith.narratorAr || hadith.narrator) : hadith.narrator}
+                </span>
               </div>
 
               <div className="flex items-center gap-2">
@@ -152,7 +158,9 @@ export default function HadithOfTheDay({ language = 'en', apiKey = '' }) {
                 </span>
                 {hadith.grade && (
                   <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-900/60 text-teal-200 border border-teal-700/40">
-                    {isArabic && hadith.grade.toLowerCase() === 'sahih' ? 'صحيح' : hadith.grade}
+                    {isArabic
+                      ? hadith.grade.toLowerCase().includes('sahih') ? 'صحيح' : hadith.grade
+                      : hadith.grade.replace(/\s*\(صحيح\)/, '')}
                   </span>
                 )}
               </div>

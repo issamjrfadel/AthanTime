@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { ChevronLeft, ChevronRight, Download, Printer, Calendar as CalendarIcon } from 'lucide-react';
 import { getMonthlySchedule, formatPrayerTime, toArabicDigits } from '../services/prayerService';
+import { CALCULATION_METHODS } from '../services/citiesDatabase';
 import { t } from '../services/i18n';
 
 const MONTH_NAMES_EN = [
@@ -36,6 +37,10 @@ export default function MonthlyCalendar({ coordinates, settings, language = 'en'
   const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());
 
   const monthNames = isArabic ? MONTH_NAMES_AR : MONTH_NAMES_EN;
+  const methodObj = CALCULATION_METHODS.find((m) => m.id === settings.method);
+  const methodLabel = methodObj
+    ? (isArabic ? (methodObj.nameAr || methodObj.name) : methodObj.name)
+    : settings.method;
 
   const schedule = useMemo(() => {
     return getMonthlySchedule(selectedYear, selectedMonth, coordinates, {
@@ -124,7 +129,7 @@ export default function MonthlyCalendar({ coordinates, settings, language = 'en'
               <span>{monthNames[selectedMonth]} {isArabic ? toArabicDigits(selectedYear) : selectedYear}</span>
             </h2>
             <p className="text-xs text-emerald-300/80">
-              {t('timetableFor', language)} {settings.location.name} • {settings.method}
+              {t('timetableFor', language)} {settings.location.name} • {methodLabel}
             </p>
           </div>
         </div>
@@ -134,27 +139,28 @@ export default function MonthlyCalendar({ coordinates, settings, language = 'en'
           <div className="flex items-center bg-emerald-900/60 rounded-xl border border-emerald-700/40 p-1">
             <button
               onClick={handlePrevMonth}
-              className="p-1.5 rounded-lg hover:bg-emerald-800/80 text-emerald-200 transition"
-              title="Previous Month"
+              className="p-1.5 rounded-lg hover:bg-emerald-800/80 text-emerald-200 transition cursor-pointer"
+              title={isArabic ? 'الشهر السابق' : 'Previous Month'}
             >
-              <ChevronLeft className="w-4 h-4" />
+              {isArabic ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
             </button>
             <span className="px-3 text-xs font-semibold text-emerald-100">
-              {monthNames[selectedMonth].slice(0, 3)} {isArabic ? toArabicDigits(selectedYear) : selectedYear}
+              {isArabic ? monthNames[selectedMonth] : monthNames[selectedMonth].slice(0, 3)}{' '}
+              {isArabic ? toArabicDigits(selectedYear) : selectedYear}
             </span>
             <button
               onClick={handleNextMonth}
-              className="p-1.5 rounded-lg hover:bg-emerald-800/80 text-emerald-200 transition"
-              title="Next Month"
+              className="p-1.5 rounded-lg hover:bg-emerald-800/80 text-emerald-200 transition cursor-pointer"
+              title={isArabic ? 'الشهر التالي' : 'Next Month'}
             >
-              <ChevronRight className="w-4 h-4" />
+              {isArabic ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
             </button>
           </div>
 
           <button
             onClick={exportCSV}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-900/60 hover:bg-emerald-800 border border-emerald-700/40 text-xs font-medium text-emerald-200 hover:text-white transition"
-            title="Export as CSV spreadsheet"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-900/60 hover:bg-emerald-800 border border-emerald-700/40 text-xs font-medium text-emerald-200 hover:text-white transition cursor-pointer"
+            title={isArabic ? 'تصدير الجدول بصيغة CSV' : 'Export as CSV spreadsheet'}
           >
             <Download className="w-3.5 h-3.5 text-amber-400" />
             <span className="hidden md:inline">{t('exportCsv', language)}</span>
@@ -162,8 +168,8 @@ export default function MonthlyCalendar({ coordinates, settings, language = 'en'
 
           <button
             onClick={handlePrint}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-900/60 hover:bg-emerald-800 border border-emerald-700/40 text-xs font-medium text-emerald-200 hover:text-white transition"
-            title="Print Schedule"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-900/60 hover:bg-emerald-800 border border-emerald-700/40 text-xs font-medium text-emerald-200 hover:text-white transition cursor-pointer"
+            title={isArabic ? 'طباعة الجدول الشهري' : 'Print Schedule'}
           >
             <Printer className="w-3.5 h-3.5 text-teal-400" />
             <span className="hidden md:inline">{t('printSchedule', language)}</span>

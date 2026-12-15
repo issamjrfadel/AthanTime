@@ -110,9 +110,11 @@ export default function PrayerCard({
               <span className="font-bold text-sm text-white tracking-wide">
                 {isArabic ? prayer.arabicName : prayer.name}
               </span>
-              <span className="text-xs font-arabic text-amber-300/80 font-medium">
-                {isArabic ? prayer.name : prayer.arabicName}
-              </span>
+              {!isArabic && (
+                <span className="text-xs font-calligraphy text-amber-300/80 font-medium">
+                  {prayer.arabicName}
+                </span>
+              )}
             </div>
             <div className="flex items-center gap-1.5 mt-0.5">
               {isCurrent && (
@@ -131,7 +133,7 @@ export default function PrayerCard({
 
         {/* Time display */}
         <div className={isArabic ? 'text-left' : 'text-right'}>
-          <div className={`text-lg md:text-xl font-black text-white ${isArabic ? 'font-arabic' : 'font-mono'} tracking-tight`}>
+          <div className={`text-lg md:text-xl font-black text-white tabular-nums ${isArabic ? 'font-arabic' : 'font-mono'} tracking-tight`}>
             {formatPrayerTime(prayer.time, is24Hour, language)}
           </div>
         </div>
@@ -142,10 +144,10 @@ export default function PrayerCard({
         {!isSunrise ? (
           <button
             onClick={cycleSoundMode}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-900/50 hover:bg-emerald-800/70 border border-emerald-700/40 transition text-emerald-200 capitalize text-[11px]"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-900/50 hover:bg-emerald-800/70 border border-emerald-700/40 transition text-emerald-200 text-[11px] cursor-pointer"
             title={
               isArabic
-                ? 'اضغط للتغيير: أذان كامل -> تكبير فقط -> تنبيه هادئ -> صامت -> معطّل'
+                ? 'انقر للتبديل: أذان كامل ← تكبير فقط ← تنبيه هادئ ← صامت ← معطّل'
                 : 'Click to cycle sound mode: Full Adhan -> Takbir -> Beep -> Silent -> Off'
             }
           >
@@ -156,7 +158,7 @@ export default function PrayerCard({
                 : audioMode === 'takbir'
                 ? (isArabic ? 'تكبير فقط' : 'Takbir')
                 : audioMode === 'beep'
-                ? (isArabic ? 'تنبيه' : 'Beep')
+                ? (isArabic ? 'تنبيه هادئ' : 'Beep')
                 : audioMode === 'silent'
                 ? (isArabic ? 'صامت' : 'Silent')
                 : (isArabic ? 'معطّل' : 'Off')}
@@ -164,7 +166,7 @@ export default function PrayerCard({
           </button>
         ) : (
           <span className="text-[11px] text-emerald-400/60 italic">
-            {isArabic ? 'لا أذان للشروق' : 'No Adhan for Sunrise'}
+            {isArabic ? 'لا أذان لوقت الشروق' : 'No Adhan for Sunrise'}
           </span>
         )}
 

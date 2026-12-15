@@ -147,26 +147,32 @@ export default function DhikrCounter({ language = 'en' }) {
             <h3 className="text-xs font-bold text-amber-300 uppercase tracking-wider px-1">
               {isArabic ? 'اختر الذكر' : 'Select Adhkar (الأذكار)'}
             </h3>
-            <div className="space-y-2 max-h-[460px] overflow-y-auto pr-1">
+            <div className="space-y-2 max-h-[460px] overflow-y-auto pe-1">
               {DHIKR_PRESETS.map((preset, idx) => {
                 const isSelected = dhikrState.activePhraseIndex === idx;
                 return (
                   <button
                     key={preset.en}
                     onClick={() => handleSelectPreset(idx)}
-                    className={`w-full ${isArabic ? 'text-right' : 'text-left'} p-3 rounded-2xl border transition-all ${
+                    className={`w-full ${isArabic ? 'text-right' : 'text-left'} p-3 rounded-2xl border transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-emerald-800/80 border-amber-400/60 shadow-md ring-1 ring-amber-400/40 text-white'
                         : 'bg-emerald-950/40 hover:bg-emerald-900/40 border-emerald-800/40 text-emerald-200'
                     }`}
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className={`font-bold ${isArabic ? 'font-arabic text-sm' : 'text-xs'} text-amber-200`}>
                         {isArabic ? preset.ar : preset.en}
                       </span>
-                      <span className={`${isArabic ? 'text-xs' : 'font-arabic text-sm'} text-emerald-300`}>
-                        {isArabic ? preset.en : preset.ar}
-                      </span>
+                      {isArabic ? (
+                        <span className="text-[11px] font-semibold text-emerald-300/90 bg-emerald-950/60 px-2 py-0.5 rounded-lg border border-emerald-800/50 shrink-0">
+                          {toArabicDigits(preset.defaultTarget)}×
+                        </span>
+                      ) : (
+                        <span className="font-arabic text-sm text-emerald-300">
+                          {preset.ar}
+                        </span>
+                      )}
                     </div>
                     <p className="text-[11px] text-emerald-400/80 mt-1 truncate">
                       {isArabic ? preset.descAr : preset.meaning}
@@ -181,20 +187,22 @@ export default function DhikrCounter({ language = 'en' }) {
           <div className="lg:col-span-2 flex flex-col items-center justify-center p-6 md:p-8 rounded-3xl bg-gradient-to-br from-emerald-950/80 via-teal-950 to-emerald-900/60 border border-emerald-700/40 shadow-2xl">
             {/* Active Dhikr Display */}
             <div className="text-center mb-6">
-              <h2 className="text-2xl md:text-3xl font-bold font-arabic text-amber-300 leading-relaxed">
+              <h2 className="text-3xl md:text-4xl font-bold font-calligraphy text-amber-300 leading-relaxed">
                 {activePreset.ar}
               </h2>
-              <p className="text-base font-semibold text-white mt-1">
+              <p className="text-sm md:text-base font-semibold text-white mt-1.5">
                 {isArabic ? activePreset.descAr : activePreset.en}
               </p>
-              <p className="text-xs text-emerald-300/80 italic mt-0.5">
-                {isArabic ? activePreset.en : activePreset.meaning}
-              </p>
+              {!isArabic && (
+                <p className="text-xs text-emerald-300/80 italic mt-0.5">
+                  {activePreset.meaning}
+                </p>
+              )}
             </div>
 
             {/* Target Selectors */}
             <div className="flex items-center gap-2 mb-6">
-              <span className="text-xs text-emerald-400 font-semibold mr-1">
+              <span className="text-xs text-emerald-400 font-semibold me-1">
                 {t('targetLabel', language)}
               </span>
               {[33, 99, 100, 0].map((tVal) => (

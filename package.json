@@ -1,6 +1,6 @@
 {
   "name": "athantime",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "description": "Cross-platform Islamic Prayer Times & Adhan Desktop Application for Windows, Linux, and macOS",
   "main": "electron/main.cjs",
   "author": {
@@ -30,6 +30,7 @@
     "dist": "npm run build && electron-builder"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "adhan": "^4.4.6",
     "electron-updater": "^6.8.11",
     "leaflet": "^1.9.4",

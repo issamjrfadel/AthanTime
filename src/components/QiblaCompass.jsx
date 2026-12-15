@@ -203,7 +203,7 @@ export default function QiblaCompass({ coordinates, locationName, location, onOp
       // 3. User Location Marker with direction arrow pointing towards Qibla
       const userMarker = L.marker([userLat, userLng], { icon: createUserIcon(qibla.bearing) }).addTo(map);
       userMarker.bindPopup(`
-        <div style="padding: 4px; text-align: center; font-family: ${isArabic ? 'Amiri, Cairo, sans-serif' : 'inherit'};">
+        <div dir="${isArabic ? 'rtl' : 'ltr'}" style="padding: 4px; text-align: center; font-family: ${isArabic ? "'IBM Plex Sans Arabic', 'Segoe UI', sans-serif" : 'inherit'};">
           <strong style="color: #6ee7c1; font-size: 13px;">📍 ${locationName}</strong>
           <div style="font-size: 11px; color: #a7f3db; margin-top: 4px;">
             ${isArabic ? 'زاوية القبلة:' : 'Qibla Bearing:'} <strong style="color: #fcd34d;">${isArabic ? toArabicDigits(qibla.bearing) : qibla.bearing}° ${isArabic ? (CARDINALS_AR[qibla.cardinal] || qibla.cardinal) : qibla.cardinal}</strong>
@@ -229,13 +229,13 @@ export default function QiblaCompass({ coordinates, locationName, location, onOp
 
       const kaabaMarker = L.marker(KAABA_COORDS, { icon: kaabaIcon }).addTo(map);
       kaabaMarker.bindPopup(`
-        <div style="padding: 4px; text-align: center; font-family: ${isArabic ? 'Amiri, Cairo, sans-serif' : 'inherit'};">
+        <div dir="${isArabic ? 'rtl' : 'ltr'}" style="padding: 4px; text-align: center; font-family: ${isArabic ? "'IBM Plex Sans Arabic', 'Segoe UI', sans-serif" : 'inherit'};">
           <strong style="color: #fcd34d; font-size: 13px;">🕋 ${isArabic ? 'الكعبة المشرفة' : 'Holy Kaaba'}</strong>
           <div style="font-size: 11px; color: #a7f3db; margin-top: 4px;">
             ${isArabic ? 'المسجد الحرام، مكة المكرمة' : 'Masjid al-Haram, Makkah al-Mukarramah'}
           </div>
           <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;">
-            ${isArabic ? 'إحداثيات الكعبة:' : 'Target Coordinates:'} 21.4225° N, 39.8262° E
+            ${isArabic ? 'إحداثيات الكعبة: ٢١.٤٢٢٥° ش، ٣٩.٨٢٦٢° ق' : 'Target Coordinates: 21.4225° N, 39.8262° E'}
           </div>
         </div>
       `);
@@ -261,7 +261,7 @@ export default function QiblaCompass({ coordinates, locationName, location, onOp
         userMarkerRef.current.setLatLng([userLat, userLng]);
         userMarkerRef.current.setIcon(createUserIcon(qibla.bearing));
         userMarkerRef.current.setPopupContent(`
-          <div style="padding: 4px; text-align: center; font-family: ${isArabic ? 'Amiri, Cairo, sans-serif' : 'inherit'};">
+          <div dir="${isArabic ? 'rtl' : 'ltr'}" style="padding: 4px; text-align: center; font-family: ${isArabic ? "'IBM Plex Sans Arabic', 'Segoe UI', sans-serif" : 'inherit'};">
             <strong style="color: #6ee7c1; font-size: 13px;">📍 ${locationName}</strong>
             <div style="font-size: 11px; color: #a7f3db; margin-top: 4px;">
               ${isArabic ? 'زاوية القبلة:' : 'Qibla Bearing:'} <strong style="color: #fcd34d;">${isArabic ? toArabicDigits(qibla.bearing) : qibla.bearing}° ${isArabic ? (CARDINALS_AR[qibla.cardinal] || qibla.cardinal) : qibla.cardinal}</strong>
@@ -294,7 +294,7 @@ export default function QiblaCompass({ coordinates, locationName, location, onOp
     }, 200);
 
     return () => clearTimeout(timeout);
-  }, [viewMode, mapLayer, coordinates, locationName, qibla]);
+  }, [viewMode, mapLayer, coordinates, locationName, qibla, isArabic]);
 
   // Handle dynamic map resize whenever the container or window resizes
   useEffect(() => {
@@ -370,21 +370,21 @@ export default function QiblaCompass({ coordinates, locationName, location, onOp
             </div>
 
             <h3 className="text-xl font-black text-white">
-              {isArabic ? 'تم الكشف عن موقع تقريبي عبر الإنترنت' : 'Approximate IP Location Detected'}
+              {isArabic ? 'تم تحديد موقع تقريبي عبر الإنترنت' : 'Approximate IP Location Detected'}
             </h3>
 
             <div className={`text-xs text-emerald-100/90 mt-3 leading-relaxed ${isArabic ? 'text-right' : 'text-left'} bg-emerald-950/70 p-3.5 rounded-2xl border border-emerald-800/60 space-y-2`}>
               <p>
-                {isArabic ? 'موقعك محدد حالياً تلقائياً عبر مزود الإنترنت:' : 'Your location is currently defaulted to an estimated IP position:'}
+                {isArabic ? 'موقعك الحالي محدد تلقائياً عبر عنوان الإنترنت (IP):' : 'Your location is currently defaulted to an estimated IP position:'}
                 <br />
                 <span className="font-bold text-amber-300">📍 {locationName}</span>{' '}
-                <span className="font-mono text-[11px] text-emerald-400">
-                  ({isArabic ? `${toArabicDigits(coordinates.lat.toFixed(4))}°، ${toArabicDigits(coordinates.lng.toFixed(4))}°` : `${coordinates.lat.toFixed(4)}°, ${coordinates.lng.toFixed(4)}°`})
+                <span dir="ltr" className="inline-block font-mono text-[11px] text-emerald-400">
+                  ({coordinates.lat.toFixed(4)}°, {coordinates.lng.toFixed(4)}°)
                 </span>
               </p>
               <p className="text-amber-200/90">
                 {isArabic ? (
-                  <>تحديد الموقع بالإنترنت قد ينحرف بمقدار <strong>٢٠ إلى ٥٠ كم</strong> لأنه يشير لمركز مزود الخدمة الإقليمي. هذا الفارق قد يؤثر على اتجاه خط القبلة ومواقيت الصلاة.</>
+                  <>تحديد الموقع عبر الإنترنت قد يختلف بمقدار <strong>٢٠ إلى ٥٠ كم</strong> لأنه يعتمد على مركز مزود الخدمة، مما قد يؤثر على دقة اتجاه القبلة ومواقيت الصلاة.</>
                 ) : (
                   <>Internet IP geolocation can be off by <strong>20 to 50 km</strong> because it points to your provider's regional server hub. This offset alters your Qibla line and can shift prayer timings.</>
                 )}
@@ -499,7 +499,7 @@ export default function QiblaCompass({ coordinates, locationName, location, onOp
             <span className={`text-2xl md:text-3xl font-black text-white ${isArabic ? 'font-arabic' : 'font-mono'}`}>
               {isArabic ? toArabicDigits(qibla.bearing) : qibla.bearing}°
             </span>
-            <span className="text-xs font-bold text-emerald-300 ml-1">
+            <span className="text-xs font-bold text-emerald-300 ms-1">
               {isArabic ? (CARDINALS_AR[qibla.cardinal] || qibla.cardinal) : qibla.cardinal}
             </span>
           </div>
@@ -695,10 +695,10 @@ export default function QiblaCompass({ coordinates, locationName, location, onOp
               ))}
 
               {/* Cardinals */}
-              <span className="absolute top-3 font-bold text-sm text-red-400">N</span>
-              <span className="absolute bottom-3 font-bold text-sm text-emerald-300">S</span>
-              <span className="absolute left-3 font-bold text-sm text-emerald-300">W</span>
-              <span className="absolute right-3 font-bold text-sm text-emerald-300">E</span>
+              <span className="absolute top-3 font-bold text-sm text-red-400">{isArabic ? 'ش' : 'N'}</span>
+              <span className="absolute bottom-3 font-bold text-sm text-emerald-300">{isArabic ? 'ج' : 'S'}</span>
+              <span className="absolute left-3 font-bold text-sm text-emerald-300">{isArabic ? 'غ' : 'W'}</span>
+              <span className="absolute right-3 font-bold text-sm text-emerald-300">{isArabic ? 'ق' : 'E'}</span>
 
               {/* Center crosshair */}
               <div className="w-16 h-16 rounded-full border border-emerald-700/30 flex items-center justify-center">
@@ -740,7 +740,7 @@ export default function QiblaCompass({ coordinates, locationName, location, onOp
             </div>
             <p className="text-xs text-emerald-300/80 leading-relaxed">
               {isArabic ? (
-                <>قم بمحاذاة مؤشر الشمال <span className="text-red-400 font-bold font-mono">N</span> في جهازك مع اتجاه الشمال الحقيقي. يشير السهم الذهبي بعلامة الكعبة إلى اتجاه القبلة الدقيق (<span className="font-bold text-white">{toArabicDigits(qibla.bearing)}° من الشمال</span>).</>
+                <>وجّه علامة الشمال <span className="text-red-400 font-bold">ش</span> في أعلى البوصلة نحو الشمال الحقيقي، وسيشير السهم الذهبي بعلامة الكعبة إلى اتجاه القبلة الدقيق (<span className="font-bold text-white">{toArabicDigits(qibla.bearing)}° من الشمال</span>).</>
               ) : (
                 <>Align the top <span className="text-red-400 font-bold">N</span> marker of your device with True North. The golden arrow with the Kaaba marker indicates the exact direction of prayer (<span className="font-bold text-white">{qibla.bearing}° from North</span>).</>
               )}

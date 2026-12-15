@@ -2,6 +2,12 @@
 
 All notable changes to **AthanTime** are documented in this file.
 
+## [1.2.0] - 2026-12-15
+### Arabic Font Clarity, Translation Review & Font Size Setting
+- Upgraded Arabic UI typography to bundled offline IBM Plex Sans Arabic (with Amiri preserved for large Hadith, Dua, and Dhikr calligraphy) and disabled letter-spacing in RTL for crisp legibility
+- Added a Font Size setting (Small, Normal, Large, Extra Large) in Settings > Preferences with instant live preview that scales all text across the app
+- Reviewed and refined Arabic translations across all screens, notifications, calendar, Hadith narrators, Qibla compass, Dhikr, and Settings with proper Arabic pluralization and RTL alignment
+
 ## [1.1.4] - 2026-12-13
 ### Silent In-Place Updates
 - Updates now apply silently in place with differential downloads and no installer wizard

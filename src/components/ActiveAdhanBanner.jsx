@@ -16,7 +16,8 @@ export default function ActiveAdhanBanner({ onOpenDua, language = 'en' }) {
   const [audioState, setAudioState] = useState({
     isPlaying: audioService.isPlaying,
     prayerId: audioService.activePrayerId,
-    reciterName: audioService.activeReciterName
+    reciterName: audioService.activeReciterName,
+    reciterNameAr: audioService.activeReciterNameAr
   });
 
   useEffect(() => {
@@ -50,14 +51,14 @@ export default function ActiveAdhanBanner({ onOpenDua, language = 'en' }) {
             <Volume2 className="w-4 h-4 text-amber-300" />
             <span className="font-bold text-sm tracking-wide uppercase text-amber-200">
               {audioState.prayerId === 'dua'
-                ? (isArabic ? 'تشغيل دعاء ما بعد الأذان' : 'Playing Post-Adhan Dua')
+                ? (isArabic ? 'دعاء ما بعد الأذان' : 'Playing Post-Adhan Dua')
                 : audioState.prayerId === 'startup'
-                ? (isArabic ? 'تشغيل البسملة الشريفة' : 'Startup Audio')
+                ? (isArabic ? 'تلاوة البسملة' : 'Startup Audio')
                 : (isArabic ? 'الأذان يُرفع الآن' : 'Adhan is Playing')}
             </span>
           </div>
           <p className="text-xs text-emerald-100 font-medium">
-            {audioState.reciterName} {prayerLabel}
+            {isArabic ? (audioState.reciterNameAr || audioState.reciterName) : audioState.reciterName} {prayerLabel}
           </p>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { audioService } from './audioService';
 import { formatPrayerTime, toArabicDigits } from './prayerService';
+import { formatArabicMinutes } from './i18n';
 
 class NotificationService {
   constructor() {
@@ -92,10 +93,13 @@ class NotificationService {
         const targetDiffSeconds = preMins * 60;
         if (Math.abs(diffSeconds - targetDiffSeconds) <= 15 && !this.firedEvents.has(preKey)) {
           this.firedEvents.add(preKey);
+          const isSunrise = prayer.id === 'sunrise';
           this.showDesktopNotification(
-            isAr ? `قريباً: ${prayer.arabicName} بعد ${num(preMins)} دقيقة` : `Upcoming: ${prayer.name} in ${preMins} minutes`,
             isAr
-              ? `يدخل وقت صلاة ${prayer.arabicName} عند الساعة ${formatPrayerTime(prayer.time, settings.app.is24Hour, lang)}.`
+              ? `قريباً: ${isSunrise ? prayer.arabicName : `صلاة ${prayer.arabicName}`} بعد ${formatArabicMinutes(preMins)}`
+              : `Upcoming: ${prayer.name} in ${preMins} minutes`,
+            isAr
+              ? `يدخل وقت ${isSunrise ? prayer.arabicName : `صلاة ${prayer.arabicName}`} عند الساعة ${formatPrayerTime(prayer.time, settings.app.is24Hour, lang)}.`
               : `Time for ${prayer.name} (${prayer.arabicName}) will enter at ${formatPrayerTime(prayer.time, settings.app.is24Hour)}.`
           );
           audioService.playSoftBeep(settings.audio.volume);
@@ -109,10 +113,13 @@ class NotificationService {
         this.firedEvents.add(adhanKey);
 
         const mode = settings.audio?.perPrayer?.[prayer.id] || 'full';
+        const isSunrise = prayer.id === 'sunrise';
         this.showDesktopNotification(
-          isAr ? `حان وقت الصلاة: ${prayer.arabicName}` : `Prayer Time: ${prayer.name} (${prayer.arabicName})`,
           isAr
-            ? `حان الآن وقت صلاة ${prayer.arabicName} في ${settings.location.name}.`
+            ? (isSunrise ? `حان وقت ${prayer.arabicName}` : `حان وقت صلاة ${prayer.arabicName}`)
+            : `Prayer Time: ${prayer.name} (${prayer.arabicName})`,
+          isAr
+            ? `حان الآن وقت ${isSunrise ? prayer.arabicName : `صلاة ${prayer.arabicName}`} في ${settings.location.name}.`
             : `It is now time for ${prayer.name} prayer in ${settings.location.name}.`
         );
 
@@ -129,9 +136,9 @@ class NotificationService {
         if (Math.abs(diffSeconds - targetIqamahDiff) <= 15 && !this.firedEvents.has(iqamahKey)) {
           this.firedEvents.add(iqamahKey);
           this.showDesktopNotification(
-            isAr ? `الإقامة: ${prayer.arabicName}` : `Iqamah: ${prayer.name}`,
+            isAr ? `إقامة صلاة ${prayer.arabicName}` : `Iqamah: ${prayer.name}`,
             isAr
-              ? `مضت ${num(iqamahMins)} دقيقة على أذان ${prayer.arabicName}. حان وقت صلاة الجماعة.`
+              ? `مضت ${formatArabicMinutes(iqamahMins)} على أذان ${prayer.arabicName} — حان وقت إقامة الصلاة.`
               : `${iqamahMins} minutes have elapsed since ${prayer.name} Adhan. Congregation prayer time.`
           );
           audioService.playSoftBeep(settings.audio.volume);

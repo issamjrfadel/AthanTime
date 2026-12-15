@@ -137,8 +137,8 @@ export const MADHABS = [
 ];
 
 export const HIGH_LATITUDE_RULES = [
-  { id: 'MiddleOfTheNight', name: 'Middle of the Night', nameAr: 'منتصف الليل', desc: 'Fajr/Isha divided equally in middle of night', descAr: 'تقسيم وقت الفجر والعشاء مناصفة في الليل' },
-  { id: 'SeventhOfTheNight', name: 'Seventh of the Night', nameAr: 'سُبع الليل', desc: 'Fajr/Isha calculated as 1/7th of night length', descAr: 'حساب وقت الفجر والعشاء بمقدار سُبع طول الليل' },
-  { id: 'TwilightAngle', name: 'Angle Based', nameAr: 'زاوية الانخفاض الشفقي', desc: 'Calculated using ratio of angle to 60 degrees', descAr: 'حساب الوقت بنسبة زاوية الانخفاض إلى ٦٠ درجة' },
-  { id: 'recommended', name: 'Auto Recommended', nameAr: 'تلقائي موصى به', desc: 'Automatically selects best rule based on latitude', descAr: 'اختيار القاعدة الأنسب تلقائياً بحسب خط العرض' }
+  { id: 'MiddleOfTheNight', name: 'Middle of the Night', nameAr: 'منتصف الليل', desc: 'Fajr/Isha divided equally in middle of night', descAr: 'حساب الفجر والعشاء بناءً على منتصف الليل' },
+  { id: 'SeventhOfTheNight', name: 'Seventh of the Night', nameAr: 'سُبع الليل', desc: 'Fajr/Isha calculated as 1/7th of night length', descAr: 'حساب الفجر والعشاء بمقدار سُبع طول الليل' },
+  { id: 'TwilightAngle', name: 'Angle Based', nameAr: 'الطريقة المعتمدة على الزاوية', desc: 'Calculated using ratio of angle to 60 degrees', descAr: 'حساب الوقت بنسبة زاوية الشفق إلى ٦٠ درجة' },
+  { id: 'recommended', name: 'Auto Recommended', nameAr: 'تلقائي (موصى به)', desc: 'Automatically selects best rule based on latitude', descAr: 'اختيار القاعدة الأنسب تلقائياً حسب خط العرض' }
 ];

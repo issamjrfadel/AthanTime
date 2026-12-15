@@ -2,8 +2,9 @@
 @import "leaflet/dist/leaflet.css";
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-arabic: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+  --font-sans: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Segoe UI', 'Tahoma', sans-serif;
+  --font-calligraphy: 'Amiri', 'Traditional Arabic', 'IBM Plex Sans Arabic', serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   --color-emerald-950: #041d15;
@@ -35,6 +36,53 @@
 @keyframes slide-down {
   from { opacity: 0; transform: translateY(-100%); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+html {
+  font-size: 16px;
+}
+
+html[data-font-size="small"] {
+  font-size: 14px;
+}
+
+html[data-font-size="normal"] {
+  font-size: 16px;
+}
+
+html[data-font-size="large"] {
+  font-size: 18px;
+}
+
+html[data-font-size="xlarge"] {
+  font-size: 20px;
+}
+
+/* Arabic RTL typography: disable letter-spacing so connected Arabic script stays crisp and readable */
+[dir="rtl"] {
+  font-family: var(--font-arabic);
+  line-height: 1.6;
+}
+
+[dir="rtl"] .tracking-wide,
+[dir="rtl"] .tracking-wider,
+[dir="rtl"] .tracking-tight,
+[dir="rtl"] .uppercase {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.font-calligraphy {
+  font-family: var(--font-calligraphy);
+}
+
+/* Scale small fixed-pixel utility classes proportionally with the root Font Size setting */
+.text-\[10px\] {
+  font-size: 0.65rem !important;
+}
+
+.text-\[11px\] {
+  font-size: 0.72rem !important;
 }
 
 body {

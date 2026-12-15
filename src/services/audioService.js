@@ -61,6 +61,7 @@ class AudioService {
     this.isPlaying = false;
     this.activePrayerId = null;
     this.activeReciterName = '';
+    this.activeReciterNameAr = '';
     this.listeners = new Set();
     this.audioContext = null;
   }
@@ -75,7 +76,8 @@ class AudioService {
       cb({
         isPlaying: this.isPlaying,
         prayerId: this.activePrayerId,
-        reciterName: this.activeReciterName
+        reciterName: this.activeReciterName,
+        reciterNameAr: this.activeReciterNameAr
       });
     }
   }
@@ -129,12 +131,14 @@ class AudioService {
       this.isPlaying = true;
       this.activePrayerId = 'takbir';
       this.activeReciterName = 'Melodic Takbir Alert';
+      this.activeReciterNameAr = 'تنبيه التكبير';
       this.notify();
 
       setTimeout(() => {
         this.isPlaying = false;
         this.activePrayerId = null;
         this.activeReciterName = '';
+        this.activeReciterNameAr = '';
         this.notify();
       }, 2500);
     } catch (e) {
@@ -204,14 +208,17 @@ class AudioService {
 
     let rawSrc = '';
     let reciterName = 'Makkah Adhan';
+    let reciterNameAr = 'أذان مكة المكرمة';
 
     if (reciterId === 'custom' && audioSettings?.customSoundPath) {
       rawSrc = audioSettings.customSoundPath;
       reciterName = 'Custom Adhan';
+      reciterNameAr = 'أذان مخصص';
     } else {
       const reciterObj = RECITERS.find(r => r.id === reciterId) || RECITERS[0];
       rawSrc = reciterObj.audioSrc;
       reciterName = reciterObj.name;
+      reciterNameAr = reciterObj.nameAr || reciterObj.name;
     }
 
     const src = resolveAudioSrc(rawSrc);
@@ -224,12 +231,14 @@ class AudioService {
       this.isPlaying = true;
       this.activePrayerId = prayerId;
       this.activeReciterName = reciterName;
+      this.activeReciterNameAr = reciterNameAr;
       this.notify();
 
       audio.onended = () => {
         this.isPlaying = false;
         this.activePrayerId = null;
         this.activeReciterName = '';
+        this.activeReciterNameAr = '';
         this.currentAudio = null;
         this.notify();
 
@@ -262,14 +271,17 @@ class AudioService {
 
     let rawSrc = '';
     let reciterName = 'Test';
+    let reciterNameAr = 'تجربة الصوت';
 
     if (reciterId === 'custom' && customPath) {
       rawSrc = customPath;
       reciterName = 'Custom Audio';
+      reciterNameAr = 'ملف صوتي مخصص';
     } else {
       const reciterObj = RECITERS.find(r => r.id === reciterId) || RECITERS[0];
       rawSrc = reciterObj.audioSrc;
       reciterName = reciterObj.name;
+      reciterNameAr = reciterObj.nameAr || reciterObj.name;
     }
 
     const src = resolveAudioSrc(rawSrc);
@@ -282,6 +294,7 @@ class AudioService {
       this.isPlaying = true;
       this.activePrayerId = 'test';
       this.activeReciterName = reciterName;
+      this.activeReciterNameAr = reciterNameAr;
       this.notify();
 
       audio.onended = () => {
@@ -314,6 +327,7 @@ class AudioService {
       this.isPlaying = true;
       this.activePrayerId = 'dua';
       this.activeReciterName = 'Dua After Adhan';
+      this.activeReciterNameAr = 'دعاء ما بعد الأذان';
       this.notify();
 
       audio.onended = () => {
@@ -346,6 +360,7 @@ class AudioService {
       this.isPlaying = true;
       this.activePrayerId = 'startup';
       this.activeReciterName = 'Bismillah ir-Rahman ir-Rahim';
+      this.activeReciterNameAr = 'بسم الله الرحمن الرحيم';
       this.notify();
 
       audio.onended = () => {
@@ -376,6 +391,7 @@ class AudioService {
     this.isPlaying = false;
     this.activePrayerId = null;
     this.activeReciterName = '';
+    this.activeReciterNameAr = '';
     this.notify();
   }
 }

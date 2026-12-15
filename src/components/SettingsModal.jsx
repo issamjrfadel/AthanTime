@@ -22,7 +22,8 @@ import {
   Download,
   Sparkles,
   CheckCircle2,
-  History
+  History,
+  Type
 } from 'lucide-react';
 import { CALCULATION_METHODS, MADHABS, HIGH_LATITUDE_RULES } from '../services/citiesDatabase';
 import { RECITERS } from '../services/storageService';
@@ -40,7 +41,7 @@ import {
 } from '../services/geolocationService';
 import { audioService } from '../services/audioService';
 import { toArabicDigits } from '../services/prayerService';
-import { t } from '../services/i18n';
+import { t, formatArabicMinutes, formatArabicDayOffset } from '../services/i18n';
 
 export default function SettingsModal({
   settings,
@@ -89,6 +90,19 @@ export default function SettingsModal({
       setLocalSettings((prev) => ({ ...prev, app: { ...prev.app, startOnBoot: Boolean(enabled) } }));
     });
   }, []);
+
+  // Live-preview font size while modal is open; revert cleanly on unmount if not saved
+  const savedFontSizeRef = React.useRef(settings.app?.fontSize || 'normal');
+  useEffect(() => {
+    savedFontSizeRef.current = settings.app?.fontSize || 'normal';
+  }, [settings.app?.fontSize]);
+
+  useEffect(() => {
+    document.documentElement.dataset.fontSize = localSettings.app?.fontSize || 'normal';
+    return () => {
+      document.documentElement.dataset.fontSize = savedFontSizeRef.current;
+    };
+  }, [localSettings.app?.fontSize]);
 
   // Language
   const isArabic = (localSettings.app?.language || settings.app?.language) === 'ar';
@@ -470,6 +484,7 @@ export default function SettingsModal({
       };
     }
 
+    savedFontSizeRef.current = settingsToSave.app?.fontSize || 'normal';
     onSaveSettings(settingsToSave);
     // Apply startup setting to electron main process if available
     if (window.electronAPI?.setAutostart) {
@@ -485,11 +500,13 @@ export default function SettingsModal({
         <div className="flex items-center justify-between px-6 py-4 border-b border-emerald-800/40 bg-emerald-950/60">
           <div className="flex items-center gap-2">
             <h2 className="text-lg font-bold text-white tracking-wide">
-              {isArabic ? 'الإعدادات والتخصيص' : 'Settings & Customization'}
+              {isArabic ? 'الإعدادات' : 'Settings & Customization'}
             </h2>
-            <span className="text-xs text-amber-300 font-arabic">
-              {isArabic ? 'تخصيص الخيارات' : 'الإعدادات'}
-            </span>
+            {!isArabic && (
+              <span className="text-xs text-amber-300 font-arabic">
+                الإعدادات
+              </span>
+            )}
           </div>
           <button
             onClick={onClose}
@@ -559,15 +576,15 @@ export default function SettingsModal({
                     </span>
                     {isDefaultOrIpLocation(localSettings.location) ? (
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                        {isArabic ? '⚠️ إنترنت غير مؤكد' : '⚠️ Unverified IP'}
+                        {isArabic ? '⚠️ موقع تقريبي (IP)' : '⚠️ Unverified IP'}
                       </span>
                     ) : localSettings.location.source === 'address' ? (
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-                        {isArabic ? '✓ عنوان شارع مؤكد' : '✓ Verified Street Address'}
+                        {isArabic ? '✓ عنوان مؤكد' : '✓ Verified Street Address'}
                       </span>
                     ) : localSettings.location.source === 'gps' ? (
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
-                        {isArabic ? '✓ جهاز GPS دقيق' : '✓ Device GPS'}
+                        {isArabic ? '✓ موقع دقيق (GPS)' : '✓ Device GPS'}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
@@ -598,12 +615,19 @@ export default function SettingsModal({
                     </div>
                   )}
 
-                  <div className={`text-xs text-emerald-400 ${isArabic ? 'font-arabic' : 'font-mono'} mt-1`}>
-                    {isArabic
-                      ? `خط العرض: ${toArabicDigits(localSettings.location.lat.toFixed(6))}° • خط الطول: ${toArabicDigits(localSettings.location.lng.toFixed(6))}°`
-                      : `Lat: ${localSettings.location.lat.toFixed(6)}° • Lng: ${localSettings.location.lng.toFixed(6)}°`}
+                  <div className="text-xs text-emerald-400 mt-1">
+                    {isArabic ? (
+                      <>
+                        خط العرض: <span dir="ltr" className="inline-block font-mono">{localSettings.location.lat.toFixed(6)}°</span> • خط الطول:{' '}
+                        <span dir="ltr" className="inline-block font-mono">{localSettings.location.lng.toFixed(6)}°</span>
+                      </>
+                    ) : (
+                      <span className="font-mono">
+                        Lat: {localSettings.location.lat.toFixed(6)}° • Lng: {localSettings.location.lng.toFixed(6)}°
+                      </span>
+                    )}
                   </div>
-                  <div className={`text-[11px] text-emerald-500 ${isArabic ? 'font-arabic' : 'font-mono'} mt-0.5`}>
+                  <div dir="ltr" className={`text-[11px] text-emerald-500 font-mono mt-0.5 ${isArabic ? 'text-right' : ''}`}>
                     {formatDMS(localSettings.location.lat, true)} • {formatDMS(localSettings.location.lng, false)}
                   </div>
                 </div>
@@ -615,7 +639,7 @@ export default function SettingsModal({
                     className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500/90 hover:bg-amber-400 text-xs font-bold text-emerald-950 transition shadow cursor-pointer"
                   >
                     <Crosshair className={`w-3.5 h-3.5 ${isDetectingGps ? 'animate-spin' : ''}`} />
-                    <span>{isDetectingGps ? (isArabic ? 'جاري التحديد...' : 'Locating...') : (isArabic ? 'تحديد دقيق (GPS)' : 'Precise GPS')}</span>
+                    <span>{isDetectingGps ? (isArabic ? 'جارٍ التحديد...' : 'Locating...') : (isArabic ? 'تحديد دقيق (GPS)' : 'Precise GPS')}</span>
                   </button>
                   <button
                     onClick={handleDetectLocation}
@@ -623,7 +647,7 @@ export default function SettingsModal({
                     className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 text-xs font-semibold text-white border border-emerald-600/50 transition shadow cursor-pointer"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${isDetectingLocation ? 'animate-spin' : ''}`} />
-                    <span>{isDetectingLocation ? (isArabic ? 'جاري البحث...' : 'Detecting...') : (isArabic ? 'تقريبي عبر الإنترنت' : 'Approx. by IP')}</span>
+                    <span>{isDetectingLocation ? (isArabic ? 'جارٍ البحث...' : 'Detecting...') : (isArabic ? 'تحديد تلقائي (تقريبي)' : 'Approx. by IP')}</span>
                   </button>
                 </div>
               </div>
@@ -685,11 +709,11 @@ export default function SettingsModal({
                             applyAddressQuery(addressQuery);
                           }
                         }}
-                        placeholder={isArabic ? 'مثال: 100 Main St، المدينة، الرمز البريدي، أو المعلم...' : 'e.g. 100 Main St, City, Postal / Zip Code or Landmark...'}
-                        className="w-full pl-10 pr-16 py-2.5 rounded-xl bg-emerald-950/80 border border-emerald-700/70 text-white placeholder-emerald-400/50 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400/60 shadow-inner"
+                        placeholder={isArabic ? 'مثال: اسم الشارع، المدينة، الرمز البريدي، أو أقرب معلم...' : 'e.g. 100 Main St, City, Postal / Zip Code or Landmark...'}
+                        className="w-full ps-10 pe-16 py-2.5 rounded-xl bg-emerald-950/80 border border-emerald-700/70 text-white placeholder-emerald-400/50 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400/60 shadow-inner"
                       />
-                      <Home className="w-4 h-4 text-emerald-400/70 absolute left-3.5 pointer-events-none" />
-                      <div className="absolute right-3 flex items-center gap-1.5">
+                      <Home className="w-4 h-4 text-emerald-400/70 absolute start-3.5 pointer-events-none" />
+                      <div className="absolute end-3 flex items-center gap-1.5">
                         {isSearchingAddress && (
                           <RefreshCw className="w-3.5 h-3.5 text-amber-400 animate-spin" />
                         )}
@@ -822,11 +846,12 @@ export default function SettingsModal({
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div>
                   <label className="text-xs font-medium text-emerald-300 block mb-1">
-                    {isArabic ? 'خط العرض (Latitude)' : 'Latitude'}
+                    {isArabic ? 'خط العرض' : 'Latitude'}
                   </label>
                   <input
                     type="number"
                     step="any"
+                    dir="ltr"
                     value={localSettings.location.lat}
                     onChange={(e) =>
                       setLocalSettings((prev) => ({
@@ -839,11 +864,12 @@ export default function SettingsModal({
                 </div>
                 <div>
                   <label className="text-xs font-medium text-emerald-300 block mb-1">
-                    {isArabic ? 'خط الطول (Longitude)' : 'Longitude'}
+                    {isArabic ? 'خط الطول' : 'Longitude'}
                   </label>
                   <input
                     type="number"
                     step="any"
+                    dir="ltr"
                     value={localSettings.location.lng}
                     onChange={(e) =>
                       setLocalSettings((prev) => ({
@@ -939,15 +965,15 @@ export default function SettingsModal({
               <div className="space-y-2 pt-2 border-t border-emerald-800/30">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-bold text-emerald-300 uppercase tracking-wider">
-                    {isArabic ? 'تعديل تقويم الأيام الهجرية' : 'Hijri Calendar Day Adjustment'}
+                    {isArabic ? 'تعديل التاريخ الهجري' : 'Hijri Calendar Day Adjustment'}
                   </label>
                   <span className={`text-xs ${isArabic ? 'font-arabic' : 'font-mono'} font-bold text-amber-300`}>
                     {isArabic
-                      ? `${toArabicDigits(localSettings.app.hijriOffset > 0 ? `+${localSettings.app.hijriOffset}` : localSettings.app.hijriOffset)} يوم`
+                      ? formatArabicDayOffset(localSettings.app.hijriOffset)
                       : `${localSettings.app.hijriOffset > 0 ? `+${localSettings.app.hijriOffset}` : localSettings.app.hijriOffset} Days`}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div dir="ltr" className="flex items-center gap-2">
                   {[-2, -1, 0, 1, 2].map((offset) => (
                     <button
                       key={offset}
@@ -1075,17 +1101,19 @@ export default function SettingsModal({
 
               {/* Auto play Dua After Adhan */}
               <div className="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-900/40 border border-emerald-800/40">
-                <div className="flex-1 pr-3">
+                <div className="flex-1 pe-3">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-white block">
                       {isArabic ? 'تشغيل دعاء ما بعد الأذان تلقائياً' : 'Auto-Play Post-Adhan Dua'}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/30 font-arabic">
-                      دعاء بعد الأذان
-                    </span>
+                    {!isArabic && (
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/30 font-arabic">
+                        دعاء بعد الأذان
+                      </span>
+                    )}
                   </div>
                   <span className="text-[11px] text-emerald-300/80 block mt-0.5">
-                    {isArabic ? 'تشغيل تلاوة الدعاء المأثور تلقائياً بعد رفع الأذان' : 'Automatically recites the Dua upon Adhan completion'}
+                    {isArabic ? 'تشغيل الدعاء المأثور تلقائياً فور انتهاء الأذان' : 'Automatically recites the Dua upon Adhan completion'}
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
@@ -1175,8 +1203,8 @@ export default function SettingsModal({
                   </div>
                   <span className={`text-xs ${isArabic ? 'font-arabic' : 'font-mono'} font-bold text-amber-300`}>
                     {localSettings.reminders.preAdhanMinutes === 0
-                      ? (isArabic ? 'معطل' : 'Disabled')
-                      : (isArabic ? `${toArabicDigits(localSettings.reminders.preAdhanMinutes)} دقيقة قبل الأذان` : `${localSettings.reminders.preAdhanMinutes} min before`)}
+                      ? (isArabic ? 'معطّل' : 'Disabled')
+                      : (isArabic ? `${formatArabicMinutes(localSettings.reminders.preAdhanMinutes)} قبل الأذان` : `${localSettings.reminders.preAdhanMinutes} min before`)}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1195,7 +1223,7 @@ export default function SettingsModal({
                           : 'bg-emerald-900/60 text-emerald-300 hover:bg-emerald-800'
                       }`}
                     >
-                      {mins === 0 ? (isArabic ? 'معطل' : 'Off') : (isArabic ? `${toArabicDigits(mins)} د` : `${mins}m`)}
+                      {mins === 0 ? (isArabic ? 'معطّل' : 'Off') : (isArabic ? `${toArabicDigits(mins)} د` : `${mins}m`)}
                     </button>
                   ))}
                 </div>
@@ -1206,16 +1234,16 @@ export default function SettingsModal({
                 <div className="flex items-center justify-between">
                   <div>
                     <label className="text-xs font-bold text-white block">
-                      {isArabic ? 'تنبيه إقامة الصلاة والجماعة' : 'Iqamah Congregation Reminder'}
+                      {isArabic ? 'تنبيه إقامة الصلاة' : 'Iqamah Congregation Reminder'}
                     </label>
                     <span className="text-[11px] text-emerald-300/80">
-                      {isArabic ? 'إشعارك عند حان وقت إقامة الصلاة بعد الأذان' : 'Notifies you when congregational prayer starts after Adhan'}
+                      {isArabic ? 'تنبيهك عند دخول وقت إقامة الصلاة بعد الأذان' : 'Notifies you when congregational prayer starts after Adhan'}
                     </span>
                   </div>
                   <span className={`text-xs ${isArabic ? 'font-arabic' : 'font-mono'} font-bold text-amber-300`}>
                     {localSettings.reminders.iqamahMinutes === 0
-                      ? (isArabic ? 'معطل' : 'Disabled')
-                      : (isArabic ? `${toArabicDigits(localSettings.reminders.iqamahMinutes)} دقيقة بعد الأذان` : `${localSettings.reminders.iqamahMinutes} min after`)}
+                      ? (isArabic ? 'معطّل' : 'Disabled')
+                      : (isArabic ? `${formatArabicMinutes(localSettings.reminders.iqamahMinutes)} بعد الأذان` : `${localSettings.reminders.iqamahMinutes} min after`)}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1234,7 +1262,7 @@ export default function SettingsModal({
                           : 'bg-emerald-900/60 text-emerald-300 hover:bg-emerald-800'
                       }`}
                     >
-                      {mins === 0 ? (isArabic ? 'معطل' : 'Off') : (isArabic ? `${toArabicDigits(mins)} د` : `${mins}m`)}
+                      {mins === 0 ? (isArabic ? 'معطّل' : 'Off') : (isArabic ? `${toArabicDigits(mins)} د` : `${mins}m`)}
                     </button>
                   ))}
                 </div>
@@ -1261,7 +1289,7 @@ export default function SettingsModal({
                       <span className={`text-xs font-bold uppercase text-amber-300 block ${isArabic ? 'font-arabic text-sm' : ''}`}>
                         {isArabic ? t(p, 'ar') : p}
                       </span>
-                      <div className="flex items-center justify-center gap-2 mt-2">
+                      <div dir="ltr" className="flex items-center justify-center gap-2 mt-2">
                         <button
                           onClick={() =>
                             setLocalSettings((prev) => ({
@@ -1331,11 +1359,11 @@ export default function SettingsModal({
               <div className="flex items-center justify-between p-3 rounded-2xl bg-emerald-900/40 border border-emerald-800/40">
                 <div>
                   <span className="text-xs font-bold text-white block">
-                    {isArabic ? 'تصغير إلى شريط المهام (Tray)' : 'Minimize to System Tray'}
+                    {isArabic ? 'التصغير إلى شريط المهام' : 'Minimize to System Tray'}
                   </span>
                   <span className="text-[11px] text-emerald-300/80">
                     {isArabic
-                      ? 'يستمر التطبيق في العمل بهدوء عند إغلاق النافذة حتى يُرفع الأذان في وقته'
+                      ? 'يبقى التطبيق يعمل في الخلفية عند إغلاق النافذة حتى يُرفع الأذان في وقته'
                       : 'Keeps running quietly in tray when window is closed so Adhan still plays'}
                   </span>
                 </div>
@@ -1379,18 +1407,20 @@ export default function SettingsModal({
 
               {/* Startup Audio (Bismillah) */}
               <div className="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-900/40 border border-emerald-800/40">
-                <div className="flex-1 pr-3">
+                <div className="flex-1 pe-3">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-white block">
                       {isArabic ? 'تشغيل البسملة عند بدء التشغيل' : 'Play Bismillah on Startup'}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/30 font-arabic">
-                      بسم الله الرحمن الرحيم
-                    </span>
+                    {!isArabic && (
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/30 font-arabic">
+                        بسم الله الرحمن الرحيم
+                      </span>
+                    )}
                   </div>
                   <span className="text-[11px] text-emerald-300/80 block mt-0.5">
                     {isArabic
-                      ? 'تشغيل تلاوة "بسم الله الرحمن الرحيم" عند تشغيل جهاز الكمبيوتر أو فتح التطبيق'
+                      ? 'تلاوة «بسم الله الرحمن الرحيم» عند بدء تشغيل الجهاز أو فتح التطبيق'
                       : 'Plays the recitation of "Bismillah ir-Rahman ir-Rahim" when your computer or the app starts'}
                   </span>
                 </div>
@@ -1469,7 +1499,7 @@ export default function SettingsModal({
                         app: { ...prev.app, language: 'ar' }
                       }))
                     }
-                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition font-arabic ${
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition font-arabic cursor-pointer ${
                       localSettings.app.language === 'ar'
                         ? 'bg-emerald-600 text-white shadow'
                         : 'text-emerald-300 hover:text-white'
@@ -1477,6 +1507,61 @@ export default function SettingsModal({
                   >
                     العربية
                   </button>
+                </div>
+              </div>
+
+              {/* Font Size Selection */}
+              <div className="p-3.5 rounded-2xl bg-emerald-900/40 border border-emerald-800/40 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <Type className="w-4 h-4 text-amber-400" />
+                      <span className="text-xs font-bold text-white block">
+                        {isArabic ? 'حجم الخط' : 'Font Size'}
+                      </span>
+                    </div>
+                    <span className="text-[11px] text-emerald-300/80 block mt-0.5">
+                      {isArabic
+                        ? 'ضبط حجم النصوص في جميع شاشات التطبيق لراحة القراءة'
+                        : 'Adjust text size across the entire app for comfortable reading'}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1 bg-emerald-950/70 p-1 rounded-xl border border-emerald-800/60">
+                    {[
+                      { id: 'small', label: isArabic ? 'صغير' : 'Small' },
+                      { id: 'normal', label: isArabic ? 'متوسط' : 'Normal' },
+                      { id: 'large', label: isArabic ? 'كبير' : 'Large' },
+                      { id: 'xlarge', label: isArabic ? 'كبير جداً' : 'Extra Large' }
+                    ].map((opt) => {
+                      const active = (localSettings.app.fontSize || 'normal') === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() =>
+                            setLocalSettings((prev) => ({
+                              ...prev,
+                              app: { ...prev.app, fontSize: opt.id }
+                            }))
+                          }
+                          className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                            active
+                              ? 'bg-amber-400 text-emerald-950 shadow'
+                              : 'text-emerald-300 hover:text-white'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+                <div className="px-3 py-2 rounded-xl bg-emerald-950/60 border border-emerald-800/50 text-xs text-emerald-100 flex items-center justify-between gap-2">
+                  <span>
+                    {isArabic
+                      ? 'معاينة: حان وقت صلاة المغرب — مواقيت الصلاة والأذان بدقة عالية'
+                      : 'Preview: Maghrib prayer time — Clear, comfortable typography across AthanTime'}
+                  </span>
                 </div>
               </div>
 
@@ -1627,7 +1712,7 @@ export default function SettingsModal({
 
               {/* Auto-Update Toggle */}
               <div className="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-900/40 border border-emerald-800/40">
-                <div className="pr-3">
+                <div className="pe-3">
                   <div className="flex items-center gap-2">
                     <Download className="w-4 h-4 text-amber-400" />
                     <span className="text-xs font-bold text-white block">

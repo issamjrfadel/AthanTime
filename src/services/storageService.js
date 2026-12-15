@@ -52,6 +52,7 @@ export const DEFAULT_SETTINGS = {
     theme: 'dark', // 'dark' | 'emerald' | 'light'
     hijriOffset: 0,
     language: 'en', // 'en' | 'ar'
+    fontSize: 'normal', // 'small' | 'normal' | 'large' | 'xlarge'
     showHadith: true,
     sunnahApiKey: '',
     autoUpdate: true

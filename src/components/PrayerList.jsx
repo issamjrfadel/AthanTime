@@ -37,7 +37,7 @@ export default function PrayerList({
         <div className="flex items-center gap-2">
           <MoonStar className="w-4 h-4 text-amber-300" />
           <span className="font-semibold text-white">
-            {isArabic ? 'أوقات النوافل وقيام الليل:' : 'Night Timings (Nawafil):'}
+            {isArabic ? 'أوقات الليل والقيام:' : 'Night Timings (Nawafil):'}
           </span>
         </div>
 

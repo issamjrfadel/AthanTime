@@ -344,7 +344,7 @@ function updateTrayMenu() {
   lastRenderedTraySig = sig;
 
   const tooltip = ar
-    ? `AthanTime (وقت الأذان) - القادمة: ${latestTrayData.nextPrayerName} (${latestTrayData.timeLeftStr})`
+    ? `وقت الأذان (AthanTime) - القادمة: ${latestTrayData.nextPrayerName} (${latestTrayData.timeLeftStr})`
     : `AthanTime - Next: ${latestTrayData.nextPrayerName} (${latestTrayData.timeLeftStr})`;
   tray.setToolTip(tooltip);
 
@@ -375,7 +375,7 @@ function updateTrayMenu() {
 
   const contextMenu = Menu.buildFromTemplate([
     {
-      label: ar ? 'فتح AthanTime' : 'Open AthanTime',
+      label: ar ? 'فتح وقت الأذان (AthanTime)' : 'Open AthanTime',
       click: () => {
         if (mainWindow) {
           mainWindow.show();
@@ -417,7 +417,7 @@ function updateTrayMenu() {
     },
     { type: 'separator' },
     {
-      label: ar ? 'إنهاء AthanTime' : 'Quit AthanTime',
+      label: ar ? 'إنهاء التطبيق' : 'Quit AthanTime',
       click: () => {
         isQuitting = true;
         app.quit();
