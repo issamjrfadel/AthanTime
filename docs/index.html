@@ -91,7 +91,7 @@
           </div>
 
           <p class="hero-meta" id="hero-release-meta">
-            <span id="hero-version-text">Version 1.2.0</span>
+            <span id="hero-version-text">Version 1.2.1</span>
             <span aria-hidden="true">•</span>
             <span data-i18n="heroMetaSpecs">Windows 10/11 · macOS · Linux · 100% Offline</span>
           </p>
@@ -306,181 +306,120 @@
       </div>
     </section>
 
-    <!-- Download Section with Accessible Platform Tabs -->
+    <!-- Download Section — All 3 Platforms Clearly Visible Side-by-Side -->
     <section id="download" class="section section-alt" aria-labelledby="download-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-kicker" data-i18n="downloadKicker">Cross-Platform Desktop Releases</span>
           <h2 id="download-heading" class="section-title" data-i18n="downloadTitle">Download AthanTime</h2>
           <p class="section-subtitle" id="download-release-summary" data-i18n="downloadSubtitle">
-            Choose your operating system below. All downloads are pulled directly from the latest verified release.
+            Direct installers for Windows, macOS, and Linux — always pulled from the latest verified release.
           </p>
         </div>
 
-        <div class="download-shell">
-          <!-- Accessible Tablist (Modern Web Guidance pattern) -->
-          <div class="platform-tablist" role="tablist" aria-label="Operating system downloads">
-            <button type="button" role="tab" id="tab-windows" aria-selected="true" class="platform-tab" data-os="windows">
-              <svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M3 5.55 10.35 4.5v7.05H3V5.55zm0 12.9 7.35 1.05v-7H3v5.95zm8.2 1.18L21 21v-8.45h-9.8v7.08zm0-15.26v7.18H21V3l-9.8 1.37z"/>
-              </svg>
-              <span>Windows</span>
+        <div class="os-columns-grid">
+          <!-- Windows Column -->
+          <article class="os-card" data-os-card="windows">
+            <div class="os-card-head">
+              <div class="os-card-title">
+                <svg class="os-icon-lg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3 5.55 10.35 4.5v7.05H3V5.55zm0 12.9 7.35 1.05v-7H3v5.95zm8.2 1.18L21 21v-8.45h-9.8v7.08zm0-15.26v7.18H21V3l-9.8 1.37z"/>
+                </svg>
+                <div>
+                  <h3>Windows</h3>
+                  <span class="os-card-sub">Windows 10 / 11 (64-bit)</span>
+                </div>
+              </div>
               <span class="os-detected-badge" data-detected-for="windows" hidden data-i18n="yourOs">Your OS</span>
-            </button>
+            </div>
 
-            <button type="button" role="tab" id="tab-macos" aria-selected="false" class="platform-tab" data-os="macos">
-              <svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
-              </svg>
-              <span>macOS</span>
+            <p class="os-card-desc" data-i18n="winSetupDesc">Includes Start Menu &amp; Desktop shortcuts, startup on boot, automatic PC audio muting during Adhan, and silent auto-updates.</p>
+
+            <div class="os-dl-stack">
+              <a id="dl-win-setup" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-primary dl-btn">
+                <span data-i18n="dlWinSetupBtn">Download Setup (.exe)</span>
+                <span class="dl-btn-meta"><span id="win-setup-size">146 MB</span> · <span data-release-ver>v1.2.1</span></span>
+              </a>
+              <a id="dl-win-portable" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-secondary dl-btn">
+                <span data-i18n="dlWinPortableBtn">Portable (.exe)</span>
+                <span class="dl-btn-meta"><span id="win-portable-size">120 MB</span></span>
+              </a>
+            </div>
+          </article>
+
+          <!-- macOS Column -->
+          <article class="os-card" data-os-card="macos">
+            <div class="os-card-head">
+              <div class="os-card-title">
+                <svg class="os-icon-lg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
+                </svg>
+                <div>
+                  <h3>macOS</h3>
+                  <span class="os-card-sub">macOS 12+ (Apple Silicon &amp; Intel)</span>
+                </div>
+              </div>
               <span class="os-detected-badge" data-detected-for="macos" hidden data-i18n="yourOs">Your OS</span>
-            </button>
+            </div>
 
-            <button type="button" role="tab" id="tab-linux" aria-selected="false" class="platform-tab" data-os="linux">
-              <svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C9.5 2 8 4.2 8 7.1c0 1.4.2 2.5-.6 3.7-.9 1.4-2.4 3.1-2.4 5.3 0 2.1 1.4 3.4 3 4 .5.2.9.9 1.7.9h4.6c.8 0 1.2-.7 1.7-.9 1.6-.6 3-1.9 3-4 0-2.2-1.5-3.9-2.4-5.3-.8-1.2-.6-2.3-.6-3.7C16 4.2 14.5 2 12 2zm-1.5 5.2a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zM12 9.4c1 0 1.8.4 1.8.9s-.8.9-1.8.9-1.8-.4-1.8-.9.8-.9 1.8-.9z"/>
-              </svg>
-              <span>Linux</span>
+            <p class="os-card-desc" data-i18n="macArmDesc">Native disk images (.dmg) for Apple Silicon (M1–M4) and Intel Macs with menu bar icon and auto-start login item support.</p>
+
+            <div class="os-dl-stack">
+              <a id="dl-mac-arm" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-primary dl-btn">
+                <span data-i18n="dlMacArmBtn">Apple Silicon (.dmg)</span>
+                <span class="dl-btn-meta"><span id="mac-arm-size">159 MB</span> · <span data-release-ver>v1.2.1</span></span>
+              </a>
+              <a id="dl-mac-intel" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-secondary dl-btn">
+                <span data-i18n="dlMacIntelBtn">Intel Mac (.dmg)</span>
+                <span class="dl-btn-meta"><span id="mac-intel-size">163 MB</span></span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Linux Column -->
+          <article class="os-card" data-os-card="linux">
+            <div class="os-card-head">
+              <div class="os-card-title">
+                <svg class="os-icon-lg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C9.5 2 8 4.2 8 7.1c0 1.4.2 2.5-.6 3.7-.9 1.4-2.4 3.1-2.4 5.3 0 2.1 1.4 3.4 3 4 .5.2.9.9 1.7.9h4.6c.8 0 1.2-.7 1.7-.9 1.6-.6 3-1.9 3-4 0-2.2-1.5-3.9-2.4-5.3-.8-1.2-.6-2.3-.6-3.7C16 4.2 14.5 2 12 2zm-1.5 5.2a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zM12 9.4c1 0 1.8.4 1.8.9s-.8.9-1.8.9-1.8-.4-1.8-.9.8-.9 1.8-.9z"/>
+                </svg>
+                <div>
+                  <h3>Linux</h3>
+                  <span class="os-card-sub">64-bit x86_64 (AppImage, deb, tar.gz)</span>
+                </div>
+              </div>
               <span class="os-detected-badge" data-detected-for="linux" hidden data-i18n="yourOs">Your OS</span>
-            </button>
-          </div>
+            </div>
 
-          <!-- Panels wrapper (no padding/bg on panel element itself per Modern Web Guidance hidden=until-found rule) -->
-          <div class="platform-panels">
-            <!-- Windows Panel -->
-            <div role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" tabindex="0">
-              <div class="panel-card">
-                <div class="download-cards-grid">
-                  <div class="dl-card dl-card-primary">
-                    <div class="dl-card-head">
-                      <span class="dl-badge dl-badge-gold" data-i18n="recommended">Recommended</span>
-                      <span class="dl-size" id="win-setup-size">~146 MB</span>
-                    </div>
-                    <h3 data-i18n="winSetupTitle">Windows Installer (Setup .exe)</h3>
-                    <p data-i18n="winSetupDesc">Includes Start Menu &amp; Desktop shortcuts, automatic startup on boot, Windows audio muting during Adhan, and silent automatic updates.</p>
-                    <a id="dl-win-setup" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-primary dl-btn">
-                      <span data-i18n="dlWinSetupBtn">Download Windows Setup</span>
-                      <span class="dl-btn-ver" data-release-ver>v1.2.0</span>
-                    </a>
-                  </div>
+            <p class="os-card-desc" data-i18n="linuxAppImageDesc">Runs across Ubuntu, Debian, Fedora, Arch, Mint &amp; Pop!_OS with system tray support and automatic AppImage updates.</p>
 
-                  <div class="dl-card">
-                    <div class="dl-card-head">
-                      <span class="dl-badge" data-i18n="portableBadge">No Install Required</span>
-                      <span class="dl-size" id="win-portable-size">~120 MB</span>
-                    </div>
-                    <h3 data-i18n="winPortableTitle">Windows Portable (.exe)</h3>
-                    <p data-i18n="winPortableDesc">Single standalone executable you can run from any folder or USB drive without modifying system registry entries.</p>
-                    <a id="dl-win-portable" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-secondary dl-btn">
-                      <span data-i18n="dlWinPortableBtn">Download Portable</span>
-                      <span class="dl-btn-ver" data-release-ver>v1.2.0</span>
-                    </a>
-                  </div>
-                </div>
-
-                <div class="platform-reqs">
-                  <span data-i18n="winReqs">Requires Windows 10 or Windows 11 (64-bit). Automatic background audio muting included natively.</span>
-                </div>
+            <div class="os-dl-stack">
+              <a id="dl-linux-appimage" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-primary dl-btn">
+                <span data-i18n="dlLinuxAppImageBtn">Universal (.AppImage)</span>
+                <span class="dl-btn-meta"><span id="linux-appimage-size">141 MB</span> · <span data-release-ver>v1.2.1</span></span>
+              </a>
+              <div class="os-dl-pair">
+                <a id="dl-linux-deb" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-secondary dl-btn-compact">
+                  <span data-i18n="dlLinuxDebBtn">.deb</span>
+                  <span class="dl-btn-meta" id="linux-deb-size">125 MB</span>
+                </a>
+                <a id="dl-linux-tar" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-secondary dl-btn-compact">
+                  <span data-i18n="dlLinuxTarBtn">.tar.gz</span>
+                  <span class="dl-btn-meta" id="linux-tar-size">146 MB</span>
+                </a>
               </div>
             </div>
+          </article>
+        </div>
 
-            <!-- macOS Panel -->
-            <div role="tabpanel" id="panel-macos" aria-labelledby="tab-macos" hidden="until-found">
-              <div class="panel-card">
-                <div class="download-cards-grid">
-                  <div class="dl-card dl-card-primary">
-                    <div class="dl-card-head">
-                      <span class="dl-badge dl-badge-gold" data-i18n="macArmBadge">Apple Silicon</span>
-                      <span class="dl-size" id="mac-arm-size" data-i18n="macDmgLabel">.dmg (arm64)</span>
-                    </div>
-                    <h3 data-i18n="macArmTitle">macOS — Apple Silicon (M1 / M2 / M3 / M4)</h3>
-                    <p data-i18n="macArmDesc">Native ARM64 disk image optimized for Apple Silicon Macs with menu bar tray icon and auto-start login item support.</p>
-                    <a id="dl-mac-arm" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-primary dl-btn">
-                      <span data-i18n="dlMacArmBtn">Download for Apple Silicon</span>
-                      <span class="dl-btn-ver" data-release-ver>v1.2.0</span>
-                    </a>
-                  </div>
-
-                  <div class="dl-card">
-                    <div class="dl-card-head">
-                      <span class="dl-badge" data-i18n="macIntelBadge">Intel Mac</span>
-                      <span class="dl-size" id="mac-intel-size" data-i18n="macIntelDmgLabel">.dmg (x64)</span>
-                    </div>
-                    <h3 data-i18n="macIntelTitle">macOS — Intel Processors</h3>
-                    <p data-i18n="macIntelDesc">Native x64 disk image for Intel-based MacBook, iMac, and Mac mini computers.</p>
-                    <a id="dl-mac-intel" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-secondary dl-btn">
-                      <span data-i18n="dlMacIntelBtn">Download for Intel Mac</span>
-                      <span class="dl-btn-ver" data-release-ver>v1.2.0</span>
-                    </a>
-                  </div>
-                </div>
-
-                <div class="platform-reqs">
-                  <span id="mac-availability-note" data-i18n="macReqs">Requires macOS 12 Monterey or newer. First launch: drag AthanTime into Applications, then right-click → Open if macOS Gatekeeper asks to confirm.</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Linux Panel -->
-            <div role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" hidden="until-found">
-              <div class="panel-card">
-                <div class="download-cards-grid download-cards-three">
-                  <div class="dl-card dl-card-primary">
-                    <div class="dl-card-head">
-                      <span class="dl-badge dl-badge-gold" data-i18n="recommended">Recommended</span>
-                      <span class="dl-size" id="linux-appimage-size">.AppImage</span>
-                    </div>
-                    <h3 data-i18n="linuxAppImageTitle">Universal AppImage</h3>
-                    <p data-i18n="linuxAppImageDesc">Works across Ubuntu, Fedora, Debian, Arch, Mint &amp; Pop!_OS with built-in auto-update support. Mark executable and run.</p>
-                    <a id="dl-linux-appimage" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-primary dl-btn">
-                      <span data-i18n="dlLinuxAppImageBtn">Download AppImage</span>
-                      <span class="dl-btn-ver" data-release-ver>v1.2.0</span>
-                    </a>
-                  </div>
-
-                  <div class="dl-card">
-                    <div class="dl-card-head">
-                      <span class="dl-badge">Debian / Ubuntu</span>
-                      <span class="dl-size" id="linux-deb-size">.deb</span>
-                    </div>
-                    <h3 data-i18n="linuxDebTitle">Debian / Ubuntu Package</h3>
-                    <p data-i18n="linuxDebDesc">Native package for Ubuntu, Debian, Linux Mint, and Pop!_OS. Install via Software Center or <code>sudo apt install</code>.</p>
-                    <a id="dl-linux-deb" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-secondary dl-btn">
-                      <span data-i18n="dlLinuxDebBtn">Download .deb</span>
-                      <span class="dl-btn-ver" data-release-ver>v1.2.0</span>
-                    </a>
-                  </div>
-
-                  <div class="dl-card">
-                    <div class="dl-card-head">
-                      <span class="dl-badge" data-i18n="archiveBadge">Archive</span>
-                      <span class="dl-size" id="linux-tar-size">.tar.gz</span>
-                    </div>
-                    <h3 data-i18n="linuxTarTitle">Compressed Tarball</h3>
-                    <p data-i18n="linuxTarDesc">Portable Linux archive ready to extract anywhere on 64-bit x86_64 systems.</p>
-                    <a id="dl-linux-tar" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-secondary dl-btn">
-                      <span data-i18n="dlLinuxTarBtn">Download .tar.gz</span>
-                      <span class="dl-btn-ver" data-release-ver>v1.2.0</span>
-                    </a>
-                  </div>
-                </div>
-
-                <div class="platform-reqs">
-                  <span id="linux-availability-note" data-i18n="linuxReqs">64-bit Linux (x86_64). For AppImage: run <code>chmod +x AthanTime-*.AppImage</code> before launching.</span>
-                </div>
-              </div>
-            </div>
+        <div class="release-footer-bar">
+          <div class="release-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="live-release-status" data-i18n="liveStatusLoading">Checking latest release version…</span>
           </div>
-
-          <div class="release-footer-bar">
-            <div class="release-status">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span id="live-release-status" data-i18n="liveStatusLoading">Checking latest release version…</span>
-            </div>
-            <a href="https://github.com/issamjrfadel/AthanTime/releases" target="_blank" rel="noopener noreferrer" class="all-releases-link" data-i18n="viewAllReleases">
-              View all releases &amp; checksums →
-            </a>
-          </div>
+          <a href="https://github.com/issamjrfadel/AthanTime/releases" target="_blank" rel="noopener noreferrer" class="all-releases-link" data-i18n="viewAllReleases">
+            View all releases &amp; checksums →
+          </a>
         </div>
       </div>
     </section>

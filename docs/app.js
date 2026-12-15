@@ -75,32 +75,32 @@ const TRANSLATIONS = {
     portableBadge: 'No Install Required',
     winSetupTitle: 'Windows Installer (Setup .exe)',
     winSetupDesc: 'Includes Start Menu & Desktop shortcuts, automatic startup on boot, Windows audio muting during Adhan, and silent automatic updates.',
-    dlWinSetupBtn: 'Download Windows Setup',
+    dlWinSetupBtn: 'Setup (.exe)',
     winPortableTitle: 'Windows Portable (.exe)',
     winPortableDesc: 'Single standalone executable you can run from any folder or USB drive without modifying system registry entries.',
-    dlWinPortableBtn: 'Download Portable',
+    dlWinPortableBtn: 'Portable (.exe)',
     winReqs: 'Requires Windows 10 or Windows 11 (64-bit). Automatic background audio muting included natively.',
     macArmBadge: 'Apple Silicon',
     macDmgLabel: '.dmg (arm64)',
     macArmTitle: 'macOS — Apple Silicon (M1 / M2 / M3 / M4)',
-    macArmDesc: 'Native ARM64 disk image optimized for Apple Silicon Macs with menu bar tray icon and auto-start login item support.',
-    dlMacArmBtn: 'Download for Apple Silicon',
+    macArmDesc: 'Native disk images (.dmg) for Apple Silicon (M1–M4) and Intel Macs with menu bar icon and auto-start login item support.',
+    dlMacArmBtn: 'Apple Silicon (.dmg)',
     macIntelBadge: 'Intel Mac',
     macIntelDmgLabel: '.dmg (x64)',
     macIntelTitle: 'macOS — Intel Processors',
     macIntelDesc: 'Native x64 disk image for Intel-based MacBook, iMac, and Mac mini computers.',
-    dlMacIntelBtn: 'Download for Intel Mac',
+    dlMacIntelBtn: 'Intel Mac (.dmg)',
     macReqs: 'Requires macOS 12 Monterey or newer. First launch: drag AthanTime into Applications, then right-click → Open if macOS Gatekeeper asks to confirm.',
     linuxAppImageTitle: 'Universal AppImage',
-    linuxAppImageDesc: 'Works across Ubuntu, Fedora, Debian, Arch, Mint & Pop!_OS with built-in auto-update support. Mark executable and run.',
-    dlLinuxAppImageBtn: 'Download AppImage',
+    linuxAppImageDesc: 'Runs across Ubuntu, Debian, Fedora, Arch, Mint & Pop!_OS with system tray support and automatic AppImage updates.',
+    dlLinuxAppImageBtn: 'Universal (.AppImage)',
     linuxDebTitle: 'Debian / Ubuntu Package',
     linuxDebDesc: 'Native package for Ubuntu, Debian, Linux Mint, and Pop!_OS. Install via Software Center or sudo apt install.',
-    dlLinuxDebBtn: 'Download .deb',
+    dlLinuxDebBtn: '.deb',
     archiveBadge: 'Archive',
     linuxTarTitle: 'Compressed Tarball',
     linuxTarDesc: 'Portable Linux archive ready to extract anywhere on 64-bit x86_64 systems.',
-    dlLinuxTarBtn: 'Download .tar.gz',
+    dlLinuxTarBtn: '.tar.gz',
     linuxReqs: '64-bit Linux (x86_64). For AppImage: run chmod +x AthanTime-*.AppImage before launching.',
     liveStatusLoading: 'Checking latest release version…',
     viewAllReleases: 'View all releases & checksums →',
@@ -192,32 +192,32 @@ const TRANSLATIONS = {
     portableBadge: 'دون تثبيت',
     winSetupTitle: 'مثبّت ويندوز (Setup .exe)',
     winSetupDesc: 'يتضمن اختصارات سطح المكتب وقائمة ابدأ، والتشغيل مع إقلاع الجهاز، وكتم الأصوات أثناء الأذان، والتحديثات التلقائية الصامتة.',
-    dlWinSetupBtn: 'تحميل مثبّت ويندوز',
+    dlWinSetupBtn: 'مثبّت ويندوز (.exe)',
     winPortableTitle: 'النسخة المحمولة لويندوز (.exe)',
     winPortableDesc: 'ملف تنفيذي واحد مستقل يعمل مباشرة من أي مجلد أو ذاكرة USB دون تثبيت.',
-    dlWinPortableBtn: 'تحميل النسخة المحمولة',
+    dlWinPortableBtn: 'نسخة محمولة (.exe)',
     winReqs: 'يتطلب ويندوز ١٠ أو ويندوز ١١ (٦٤ بت). ميزة كتم أصوات الخلفية مدمجة تلقائياً.',
     macArmBadge: 'معالجات Apple Silicon',
     macDmgLabel: '.dmg (arm64)',
     macArmTitle: 'ماك — Apple Silicon (M1 / M2 / M3 / M4)',
-    macArmDesc: 'حزمة أصلية مُحسَّنة لأجهزة ماك الحديثة بمعالجات Apple Silicon مع أيقونة في شريط القائمة والتشغيل التلقائي.',
-    dlMacArmBtn: 'تحميل لأجهزة Apple Silicon',
+    macArmDesc: 'حزم أصلية (.dmg) لأجهزة ماك الحديثة Apple Silicon وIntel مع أيقونة شريط القائمة والتشغيل التلقائي.',
+    dlMacArmBtn: 'Apple Silicon (.dmg)',
     macIntelBadge: 'معالجات Intel',
     macIntelDmgLabel: '.dmg (x64)',
     macIntelTitle: 'ماك — معالجات Intel',
     macIntelDesc: 'حزمة أصلية لأجهزة MacBook وiMac وMac mini بمعالجات Intel.',
-    dlMacIntelBtn: 'تحميل لأجهزة Intel Mac',
+    dlMacIntelBtn: 'Intel Mac (.dmg)',
     macReqs: 'يتطلب macOS 12 أو أحدث. عند التشغيل الأول: اسحب التطبيق إلى Applications ثم انقر بزر الفأرة الأيمن ← فتح (Open) عند مطالبة Gatekeeper.',
     linuxAppImageTitle: 'حزمة AppImage الشاملة',
-    linuxAppImageDesc: 'تعمل على Ubuntu وFedora وDebian وArch وMint مع دعم التحديث التلقائي. فعّل صلاحية التنفيذ وشغّل مباشرة.',
-    dlLinuxAppImageBtn: 'تحميل AppImage',
+    linuxAppImageDesc: 'تعمل على Ubuntu وDebian وFedora وArch وMint مع أيقونة النظام والتحديثات التلقائية.',
+    dlLinuxAppImageBtn: 'AppImage الشاملة',
     linuxDebTitle: 'حزمة Debian / Ubuntu (.deb)',
     linuxDebDesc: 'حزمة أصلية لتوزيعات Ubuntu وDebian وLinux Mint وPop!_OS عبر متجر البرامج أو sudo apt install.',
-    dlLinuxDebBtn: 'تحميل .deb',
+    dlLinuxDebBtn: '.deb',
     archiveBadge: 'أرشيف مضغوط',
     linuxTarTitle: 'أرشيف Tarball (.tar.gz)',
     linuxTarDesc: 'نسخة محمولة لأنظمة لينكس ٦٤ بت جاهزة لفك الضغط والتشغيل.',
-    dlLinuxTarBtn: 'تحميل .tar.gz',
+    dlLinuxTarBtn: '.tar.gz',
     linuxReqs: 'لأنظمة لينكس ٦٤ بت (x86_64). لحزمة AppImage: نفّذ الأمر chmod +x AthanTime-*.AppImage قبل التشغيل.',
     liveStatusLoading: 'جارٍ التحقق من أحدث إصدار…',
     viewAllReleases: 'عرض جميع الإصدارات ←',
@@ -242,6 +242,22 @@ const TRANSLATIONS = {
 };
 
 const CHANGELOG = [
+  {
+    version: '1.2.1',
+    date: '2026-12-15',
+    title: 'macOS & Linux Releases + Official Website',
+    titleAr: 'إصدارات ماك ولينكس والموقع الرسمي للتطبيق',
+    changes: [
+      'Added automated macOS (Apple Silicon & Intel .dmg/.zip) and Linux (.AppImage, .deb, .tar.gz) builds alongside Windows',
+      'Launched the bilingual AthanTime landing website with live cross-platform downloads',
+      'Improved atomic draft-to-release publishing so updates only appear once all platform installers are ready'
+    ],
+    changesAr: [
+      'إضافة حزم التحميل التلقائية لنظامي macOS (Apple Silicon وIntel) وLinux (.AppImage و.deb و.tar.gz) إلى جانب ويندوز',
+      'إطلاق الموقع الرسمي لتطبيق AthanTime باللغتين العربية والإنجليزية مع روابط تحميل مباشرة لجميع الأنظمة',
+      'تحسين آلية نشر التحديثات لضمان عدم ظهور الإصدار إلا بعد جاهزية كافة ملفات التثبيت'
+    ]
+  },
   {
     version: '1.2.0',
     date: '2026-12-15',
@@ -558,8 +574,12 @@ function applyReleaseLinks(data) {
 
   const headerVer = document.getElementById('header-version');
   const previewVer = document.getElementById('preview-version');
+  const heroVerText = document.getElementById('hero-version-text');
   if (headerVer) headerVer.textContent = `v${ver}`;
   if (previewVer) previewVer.textContent = `v${ver}`;
+  if (heroVerText) {
+    heroVerText.textContent = currentLang === 'ar' ? `الإصدار ${ver}` : `Version ${ver}`;
+  }
 
   const bindLink = (linkId, sizeId, asset, fallbackUrl) => {
     const link = document.getElementById(linkId);
@@ -629,12 +649,12 @@ function startPreviewClock() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Set up accessible tabs for both Hero Preview & Platform Downloads
+  // Set up accessible tabs for the Hero interactive preview
   setupTabs('.app-preview-tabs', 'data-preview', 'data-preview-panel');
-  const selectOsTab = setupTabs('.platform-tablist', 'data-os', 'id');
 
-  // Auto-select visitor's detected OS tab and display "Your OS" badge
-  selectOsTab(detectedOs);
+  // Highlight visitor's detected OS card & show "Your OS" badge (all 3 platforms remain visible)
+  const detectedCard = document.querySelector(`[data-os-card="${detectedOs}"]`);
+  if (detectedCard) detectedCard.classList.add('is-detected-os');
   const badge = document.querySelector(`[data-detected-for="${detectedOs}"]`);
   if (badge) badge.hidden = false;
 

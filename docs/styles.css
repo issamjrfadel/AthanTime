@@ -804,6 +804,7 @@ button {
   padding-block: 4.5rem;
   position: relative;
   z-index: 1;
+  scroll-margin-top: 4.5rem;
 }
 
 .section-alt {
@@ -886,115 +887,113 @@ button {
   color: var(--text-secondary);
 }
 
-/* Download Platform Tabs (Modern Web Guidance Tabs pattern) */
-.download-shell {
-  max-width: 980px;
-  margin-inline: auto;
+/* Side-by-side 3-platform Download Cards (Windows, macOS, Linux always visible) */
+.os-columns-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
 }
 
-.platform-tablist {
+.os-card {
   display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--border-subtle);
-  margin-bottom: 1.5rem;
-  padding-inline: 0.25rem;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: var(--radius-xl);
+  background: rgba(4, 29, 21, 0.78);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.2s ease;
 }
 
-.platform-tab {
-  position: relative;
-  flex: none;
-  display: inline-flex;
+.os-card.is-detected-os {
+  border-color: var(--border-gold);
+  background: linear-gradient(180deg, rgba(16, 137, 103, 0.24), rgba(4, 29, 21, 0.88));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.os-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.os-card-title {
+  display: flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.85rem 1.35rem;
-  background: transparent;
-  border: none;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: color 0.18s ease;
+  gap: 0.75rem;
 }
 
-.platform-tab:hover {
-  color: #ffffff;
-}
-
-/* Non-color active indicator via pseudo-element border (WCAG 1.4.1 & Forced Colors safe) */
-.platform-tab[aria-selected="true"] {
+.os-icon-lg {
+  width: 2rem;
+  height: 2rem;
   color: var(--accent-gold-light);
+  flex-shrink: 0;
 }
 
-.platform-tab[aria-selected="true"]::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  border-block-end: 3px solid var(--accent-gold-light);
+.os-card-title h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
 }
 
-.os-icon {
-  width: 1.15rem;
-  height: 1.15rem;
+.os-card-sub {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.os-card-desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.os-dl-stack {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.os-dl-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.dl-btn {
+  width: 100%;
+  padding: 0.74rem 1rem;
+  font-size: 0.86rem;
+  justify-content: space-between;
+}
+
+.dl-btn-compact {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.82rem;
+  justify-content: space-between;
+}
+
+.dl-btn-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.86;
 }
 
 .os-detected-badge {
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  padding: 0.12rem 0.48rem;
+  padding: 0.18rem 0.55rem;
   border-radius: 999px;
   background: rgba(245, 158, 11, 0.2);
   color: var(--accent-gold-light);
-  border: 1px solid rgba(251, 191, 36, 0.4);
-}
-
-/* Keep panels sharing a single grid cell so hidden=until-found never leaves gaps */
-.platform-panels {
-  display: grid;
-}
-
-.platform-panels > [role="tabpanel"] {
-  grid-area: 1 / 1;
-}
-
-.panel-card {
-  padding: 1.65rem;
-  border-radius: var(--radius-xl);
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-}
-
-.download-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.15rem;
-}
-
-.download-cards-three {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.dl-card {
-  display: flex;
-  flex-direction: column;
-  padding: 1.35rem;
-  border-radius: var(--radius-lg);
-  background: rgba(4, 29, 21, 0.72);
-  border: 1px solid var(--border-subtle);
-}
-
-.dl-card-primary {
-  border-color: var(--border-gold);
-  background: linear-gradient(180deg, rgba(16, 137, 103, 0.22), rgba(4, 29, 21, 0.82));
-}
-
-.dl-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  white-space: nowrap;
 }
 
 .dl-badge {
@@ -1011,56 +1010,6 @@ button {
   background: rgba(245, 158, 11, 0.2);
   color: var(--accent-gold-light);
   border-color: rgba(251, 191, 36, 0.4);
-}
-
-.dl-size {
-  font-size: 0.74rem;
-  font-family: var(--font-mono);
-  color: var(--text-muted);
-}
-
-.dl-card h3 {
-  margin: 0 0 0.45rem;
-  font-size: 1.02rem;
-  color: #ffffff;
-}
-
-.dl-card p {
-  margin: 0 0 1.25rem;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  flex: 1;
-}
-
-.dl-card code,
-.platform-reqs code {
-  font-family: var(--font-mono);
-  font-size: 0.82em;
-  background: rgba(16, 137, 103, 0.22);
-  padding: 0.1rem 0.35rem;
-  border-radius: 0.35rem;
-  color: var(--accent-gold-light);
-}
-
-.dl-btn {
-  width: 100%;
-  padding: 0.72rem 1rem;
-  font-size: 0.88rem;
-  justify-content: space-between;
-}
-
-.dl-btn-ver {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  opacity: 0.85;
-}
-
-.platform-reqs {
-  margin-top: 1.1rem;
-  padding-top: 0.95rem;
-  border-top: 1px solid var(--border-subtle);
-  font-size: 0.81rem;
-  color: var(--text-muted);
 }
 
 .release-footer-bar {
@@ -1311,14 +1260,10 @@ button {
 
 /* Responsive */
 @media (max-width: 960px) {
-  .hero-grid {
+  .hero-grid,
+  .os-columns-grid {
     grid-template-columns: 1fr;
-    gap: 2.25rem;
-  }
-
-  .download-cards-grid,
-  .download-cards-three {
-    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 }
 
