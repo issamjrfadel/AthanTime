@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AthanTime — Islamic Prayer Times &amp; Adhan Desktop App for Windows, macOS &amp; Linux</title>
+  <meta name="description" content="Download AthanTime for Windows, macOS, and Linux. Accurate offline Islamic prayer times, HD Adhan reciters, smart PC audio muting during Adhan, interactive Qibla map, Hijri calendar, Hadith of the Day, and silent auto-updates.">
+  <meta name="theme-color" content="#041d15">
+  <meta property="og:title" content="AthanTime — Islamic Prayer Times &amp; Adhan Desktop App">
+  <meta property="og:description" content="Accurate offline prayer calculations, authentic HD Adhan reciters, automatic background audio muting, interactive Qibla map, and silent updates for Windows, macOS &amp; Linux.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./icon.png">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skipToContent">Skip to main content</a>
+
+  <!-- Sticky Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="AthanTime Home">
+        <img src="./icon.png" alt="" width="36" height="36" fetchpriority="high" class="brand-icon">
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brandName">AthanTime</span>
+          <span class="brand-sub" data-i18n="brandSub">وقت الأذان</span>
+        </span>
+        <span class="version-pill" id="header-version">v1.2.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#features" data-i18n="navFeatures">Features</a></li>
+          <li><a href="#download" data-i18n="navDownload">Download</a></li>
+          <li><a href="#changelog" data-i18n="navChangelog">Changelog</a></li>
+          <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="lang-toggle" class="btn btn-ghost btn-sm" aria-label="Switch language">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span id="lang-toggle-label">العربية</span>
+        </button>
+        <a href="#download" class="btn btn-primary btn-sm" data-i18n="headerDownload">Download Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="hero">
+      <div class="hero-glow hero-glow-gold" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-emerald" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">Free &amp; Open-Source Desktop App · Windows, macOS &amp; Linux</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="heroTitle">
+            Accurate prayer times &amp; authentic Adhan, crafted for your desktop.
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            AthanTime calculates offline astronomical prayer schedules with 11 global methods, plays HD Adhan recitations while automatically muting background PC audio, guides your Qibla on an interactive map, and stays up to date silently in the background.
+          </p>
+
+          <div class="hero-cta-group">
+            <a id="hero-primary-download" href="#download" class="btn btn-primary btn-lg">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span id="hero-download-label" data-i18n="heroDownloadDefault">Download for Windows</span>
+            </a>
+
+            <a href="#download" class="btn btn-secondary btn-lg" data-i18n="heroAllPlatforms">
+              All Platforms
+            </a>
+          </div>
+
+          <p class="hero-meta" id="hero-release-meta">
+            <span id="hero-version-text">Version 1.2.0</span>
+            <span aria-hidden="true">•</span>
+            <span data-i18n="heroMetaSpecs">Windows 10/11 · macOS · Linux · 100% Offline</span>
+          </p>
+
+          <ul class="hero-highlights">
+            <li>
+              <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="highlightOffline">100% Offline Prayer Math</span>
+            </li>
+            <li>
+              <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="highlightMute">Auto-Mutes PC Audio During Adhan</span>
+            </li>
+            <li>
+              <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="highlightBilingual">Full English &amp; Arabic (RTL)</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Interactive Desktop App Showcase Mockup -->
+        <div class="hero-showcase">
+          <div class="app-window" aria-label="Interactive AthanTime desktop preview">
+            <div class="app-titlebar">
+              <div class="app-titlebar-left">
+                <img src="./icon.png" alt="" width="22" height="22" class="app-mini-icon">
+                <span class="app-mini-title" data-i18n="previewTitle">ATHANTIME</span>
+                <span class="app-mini-ver" id="preview-version">v1.2.0</span>
+              </div>
+              <div class="app-location-chip">
+                <span aria-hidden="true">📍</span>
+                <span data-i18n="previewLocation">Makkah, Saudi Arabia</span>
+              </div>
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <!-- Interactive preview view switcher -->
+            <div class="app-preview-tabs" role="tablist" aria-label="App preview views">
+              <button type="button" role="tab" id="pv-tab-today" aria-selected="true" class="pv-tab" data-preview="today" data-i18n="pvTabToday">Today</button>
+              <button type="button" role="tab" id="pv-tab-qibla" aria-selected="false" class="pv-tab" data-preview="qibla" data-i18n="pvTabQibla">Qibla Map</button>
+              <button type="button" role="tab" id="pv-tab-dhikr" aria-selected="false" class="pv-tab" data-preview="dhikr" data-i18n="pvTabDhikr">Dhikr &amp; Dua</button>
+            </div>
+
+            <!-- Panel 1: Today's Prayers -->
+            <div role="tabpanel" aria-labelledby="pv-tab-today" data-preview-panel="today" class="app-preview-body">
+              <div class="mock-hero-card">
+                <div class="mock-hero-info">
+                  <div class="mock-badges">
+                    <span class="mock-pill-gold" lang="ar">٦ رجب ١٤٤٨ هـ</span>
+                    <span class="mock-pill-green" data-i18n="mockNextLabel">Next Prayer</span>
+                  </div>
+                  <div class="mock-prayer-heading">
+                    <span class="mock-prayer-name" data-i18n="mockMaghrib">Maghrib</span>
+                    <span class="mock-prayer-ar" lang="ar">المغرب</span>
+                  </div>
+                  <div class="mock-scheduled" data-i18n="mockScheduled">Scheduled for 5:46 PM • Currently in Asr</div>
+                </div>
+                <div class="mock-timer" dir="ltr" aria-label="Sample countdown timer">
+                  <div class="mock-timer-box">
+                    <span id="mock-hrs">01</span>
+                    <small data-i18n="mockHrs">HRS</small>
+                  </div>
+                  <span class="mock-colon">:</span>
+                  <div class="mock-timer-box">
+                    <span id="mock-mins">24</span>
+                    <small data-i18n="mockMins">MINS</small>
+                  </div>
+                  <span class="mock-colon">:</span>
+                  <div class="mock-timer-box">
+                    <span id="mock-secs">38</span>
+                    <small data-i18n="mockSecs">SECS</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mock-prayer-grid">
+                <div class="mock-pcard">
+                  <span class="mock-pcard-name" data-i18n="pFajr">Fajr</span>
+                  <span class="mock-pcard-time" dir="ltr">5:32 AM</span>
+                </div>
+                <div class="mock-pcard">
+                  <span class="mock-pcard-name" data-i18n="pSunrise">Sunrise</span>
+                  <span class="mock-pcard-time" dir="ltr">6:53 AM</span>
+                </div>
+                <div class="mock-pcard">
+                  <span class="mock-pcard-name" data-i18n="pDhuhr">Dhuhr</span>
+                  <span class="mock-pcard-time" dir="ltr">12:20 PM</span>
+                </div>
+                <div class="mock-pcard mock-pcard-current">
+                  <span class="mock-pcard-name" data-i18n="pAsr">Asr</span>
+                  <span class="mock-pcard-time" dir="ltr">3:26 PM</span>
+                </div>
+                <div class="mock-pcard mock-pcard-next">
+                  <span class="mock-pcard-name" data-i18n="pMaghrib">Maghrib</span>
+                  <span class="mock-pcard-time" dir="ltr">5:46 PM</span>
+                </div>
+                <div class="mock-pcard">
+                  <span class="mock-pcard-name" data-i18n="pIsha">Isha</span>
+                  <span class="mock-pcard-time" dir="ltr">7:16 PM</span>
+                </div>
+              </div>
+
+              <div class="mock-hadith">
+                <p class="mock-hadith-ar font-calligraphy" lang="ar" dir="rtl">«إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى»</p>
+                <p class="mock-hadith-en" data-i18n="mockHadithEn">"Actions are judged by intentions, and every person will have only that which he intended." — Sahih al-Bukhari #1</p>
+              </div>
+            </div>
+
+            <!-- Panel 2: Qibla Map -->
+            <div role="tabpanel" aria-labelledby="pv-tab-qibla" data-preview-panel="qibla" hidden="until-found" class="app-preview-body">
+              <div class="mock-qibla-card">
+                <div class="mock-qibla-header">
+                  <div>
+                    <div class="mock-pill-gold" data-i18n="mockQiblaBadge">Geodesic Qibla Line</div>
+                    <strong class="mock-qibla-title" data-i18n="mockQiblaTitle">Facing the Holy Kaaba</strong>
+                  </div>
+                  <div class="mock-qibla-stat">
+                    <span>54.8° NE</span>
+                    <small data-i18n="mockQiblaDist">10,492 km to Makkah</small>
+                  </div>
+                </div>
+                <div class="mock-map-canvas" aria-hidden="true">
+                  <div class="mock-map-grid"></div>
+                  <svg class="mock-map-line" viewBox="0 0 360 170" preserveAspectRatio="none">
+                    <path d="M 55 130 Q 190 55 305 42" fill="none" stroke="#f59e0b" stroke-width="5" stroke-opacity="0.3" stroke-linecap="round"/>
+                    <path d="M 55 130 Q 190 55 305 42" fill="none" stroke="#fcd34d" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/>
+                  </svg>
+                  <span class="mock-pin-user">📍</span>
+                  <span class="mock-pin-kaaba">🕋</span>
+                </div>
+                <p class="mock-qibla-foot" data-i18n="mockQiblaFoot">Satellite &amp; street maps with street-address auto-fill, native GPS, and DMS coordinate support.</p>
+              </div>
+            </div>
+
+            <!-- Panel 3: Dhikr & Dua -->
+            <div role="tabpanel" aria-labelledby="pv-tab-dhikr" data-preview-panel="dhikr" hidden="until-found" class="app-preview-body">
+              <div class="mock-dhikr-card">
+                <p class="mock-dhikr-ar font-calligraphy" lang="ar" dir="rtl">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
+                <p class="mock-dhikr-meaning" data-i18n="mockDhikrMeaning">Glory be to Allah and praise Him</p>
+                <div class="mock-tasbih-ring">
+                  <span class="mock-tasbih-num">33</span>
+                  <small data-i18n="mockTasbihOf">of 33</small>
+                </div>
+                <p class="mock-qibla-foot" data-i18n="mockDhikrFoot">Includes Digital Tasbih counter, Post-Adhan Dua recitation (Sahih al-Bukhari 614), and Bismillah startup audio.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="featuresKicker">Everything You Need</span>
+          <h2 id="features-heading" class="section-title" data-i18n="featuresTitle">Designed for accuracy, serenity, and daily worship</h2>
+          <p class="section-subtitle" data-i18n="featuresSubtitle">Built natively for desktop computers so prayer times remain accurate in the background without draining memory or requiring an internet connection.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🕌</div>
+            <h3 data-i18n="f1Title">11 Calculation Methods &amp; Offline Precision</h3>
+            <p data-i18n="f1Desc">Powered by astronomical algorithms (MWL, ISNA, Umm al-Qura, Egyptian, Karachi, Dubai, Kuwait, Qatar, MUIS, Diyanet, Moonsighting) with Shafi'i/Hanafi Asr, High-Latitude rules, and per-prayer minute offsets.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🔊</div>
+            <h3 data-i18n="f2Title">HD Adhan Reciters &amp; Custom Audio</h3>
+            <p data-i18n="f2Desc">Includes offline Makkah, Madinah, Sheikh Ahmed Al-Imadi, Nasser Al-Qatami, Majed Al-Hamathani, Mokhtar Hadj Slimane, dedicated Fajr Adhan by Mishary Alafasy, Post-Adhan Dua, or your own MP3/WAV file.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🔇</div>
+            <h3 data-i18n="f3Title">Smart Background Audio Muting</h3>
+            <p data-i18n="f3Desc">On Windows, AthanTime automatically silences browsers, music players, games, videos, and Wallpaper Engine while the Adhan or Dua plays, then smoothly restores them once recitation finishes.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🧭</div>
+            <h3 data-i18n="f4Title">Interactive Qibla Map &amp; Compass</h3>
+            <p data-i18n="f4Desc">View the exact geodesic golden line from your building straight to the Holy Kaaba on satellite or street maps, with street-address geocoding, GPS detection, and decimal/DMS coordinates.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📅</div>
+            <h3 data-i18n="f5Title">Monthly Timetable &amp; Hijri Calendar</h3>
+            <p data-i18n="f5Desc">Browse full monthly prayer schedules with Umm al-Qura Hijri dates, Jumua and White Days (13–15) highlights, Tahajjud &amp; Islamic Midnight timings, CSV export, and print-ready formatting.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📖</div>
+            <h3 data-i18n="f6Title">Hadith of the Day, Tasbih &amp; Dua</h3>
+            <p data-i18n="f6Desc">Reflect daily on curated authentic Hadiths from Sahih al-Bukhari, Sahih Muslim, and at-Tirmidhi, track Dhikr with the Digital Tasbih dial, and listen to the recited Post-Adhan Dua.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🌐</div>
+            <h3 data-i18n="f7Title">Crisp Arabic &amp; English + Font Sizes</h3>
+            <p data-i18n="f7Desc">Switch seamlessly between English and full RTL Arabic powered by bundled offline IBM Plex Sans Arabic typography, Amiri calligraphy for sacred texts, and 4 adjustable app-wide font sizes.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⚡</div>
+            <h3 data-i18n="f8Title">System Tray, Alerts &amp; Silent Updates</h3>
+            <p data-i18n="f8Desc">Minimizes cleanly to the system tray with low RAM usage, optional Start on Boot, pre-Adhan and Iqamah reminders, and silent background differential updates with built-in changelogs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section with Accessible Platform Tabs -->
+    <section id="download" class="section section-alt" aria-labelledby="download-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="downloadKicker">Cross-Platform Desktop Releases</span>
+          <h2 id="download-heading" class="section-title" data-i18n="downloadTitle">Download AthanTime</h2>
+          <p class="section-subtitle" id="download-release-summary" data-i18n="downloadSubtitle">
+            Choose your operating system below. All downloads are pulled directly from the latest verified release.
+          </p>
+        </div>
+
+        <div class="download-shell">
+          <!-- Accessible Tablist (Modern Web Guidance pattern) -->
+          <div class="platform-tablist" role="tablist" aria-label="Operating system downloads">
+            <button type="button" role="tab" id="tab-windows" aria-selected="true" class="platform-tab" data-os="windows">
+              <svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3 5.55 10.35 4.5v7.05H3V5.55zm0 12.9 7.35 1.05v-7H3v5.95zm8.2 1.18L21 21v-8.45h-9.8v7.08zm0-15.26v7.18H21V3l-9.8 1.37z"/>
+              </svg>
+              <span>Windows</span>
+              <span class="os-detected-badge" data-detected-for="windows" hidden data-i18n="yourOs">Your OS</span>
+            </button>
+
+            <button type="button" role="tab" id="tab-macos" aria-selected="false" class="platform-tab" data-os="macos">
+              <svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/>
+              </svg>
+              <span>macOS</span>
+              <span class="os-detected-badge" data-detected-for="macos" hidden data-i18n="yourOs">Your OS</span>
+            </button>
+
+            <button type="button" role="tab" id="tab-linux" aria-selected="false" class="platform-tab" data-os="linux">
+              <svg class="os-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C9.5 2 8 4.2 8 7.1c0 1.4.2 2.5-.6 3.7-.9 1.4-2.4 3.1-2.4 5.3 0 2.1 1.4 3.4 3 4 .5.2.9.9 1.7.9h4.6c.8 0 1.2-.7 1.7-.9 1.6-.6 3-1.9 3-4 0-2.2-1.5-3.9-2.4-5.3-.8-1.2-.6-2.3-.6-3.7C16 4.2 14.5 2 12 2zm-1.5 5.2a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm3 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zM12 9.4c1 0 1.8.4 1.8.9s-.8.9-1.8.9-1.8-.4-1.8-.9.8-.9 1.8-.9z"/>
+              </svg>
+              <span>Linux</span>
+              <span class="os-detected-badge" data-detected-for="linux" hidden data-i18n="yourOs">Your OS</span>
+            </button>
+          </div>
+
+          <!-- Panels wrapper (no padding/bg on panel element itself per Modern Web Guidance hidden=until-found rule) -->
+          <div class="platform-panels">
+            <!-- Windows Panel -->
+            <div role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" tabindex="0">
+              <div class="panel-card">
+                <div class="download-cards-grid">
+                  <div class="dl-card dl-card-primary">
+                    <div class="dl-card-head">
+                      <span class="dl-badge dl-badge-gold" data-i18n="recommended">Recommended</span>
+                      <span class="dl-size" id="win-setup-size">~146 MB</span>
+                    </div>
+                    <h3 data-i18n="winSetupTitle">Windows Installer (Setup .exe)</h3>
+                    <p data-i18n="winSetupDesc">Includes Start Menu &amp; Desktop shortcuts, automatic startup on boot, Windows audio muting during Adhan, and silent automatic updates.</p>
+                    <a id="dl-win-setup" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-primary dl-btn">
+                      <span data-i18n="dlWinSetupBtn">Download Windows Setup</span>
+                      <span class="dl-btn-ver" data-release-ver>v1.2.0</span>
+                    </a>
+                  </div>
+
+                  <div class="dl-card">
+                    <div class="dl-card-head">
+                      <span class="dl-badge" data-i18n="portableBadge">No Install Required</span>
+                      <span class="dl-size" id="win-portable-size">~120 MB</span>
+                    </div>
+                    <h3 data-i18n="winPortableTitle">Windows Portable (.exe)</h3>
+                    <p data-i18n="winPortableDesc">Single standalone executable you can run from any folder or USB drive without modifying system registry entries.</p>
+                    <a id="dl-win-portable" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-secondary dl-btn">
+                      <span data-i18n="dlWinPortableBtn">Download Portable</span>
+                      <span class="dl-btn-ver" data-release-ver>v1.2.0</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="platform-reqs">
+                  <span data-i18n="winReqs">Requires Windows 10 or Windows 11 (64-bit). Automatic background audio muting included natively.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- macOS Panel -->
+            <div role="tabpanel" id="panel-macos" aria-labelledby="tab-macos" hidden="until-found">
+              <div class="panel-card">
+                <div class="download-cards-grid">
+                  <div class="dl-card dl-card-primary">
+                    <div class="dl-card-head">
+                      <span class="dl-badge dl-badge-gold" data-i18n="macArmBadge">Apple Silicon</span>
+                      <span class="dl-size" id="mac-arm-size" data-i18n="macDmgLabel">.dmg (arm64)</span>
+                    </div>
+                    <h3 data-i18n="macArmTitle">macOS — Apple Silicon (M1 / M2 / M3 / M4)</h3>
+                    <p data-i18n="macArmDesc">Native ARM64 disk image optimized for Apple Silicon Macs with menu bar tray icon and auto-start login item support.</p>
+                    <a id="dl-mac-arm" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-primary dl-btn">
+                      <span data-i18n="dlMacArmBtn">Download for Apple Silicon</span>
+                      <span class="dl-btn-ver" data-release-ver>v1.2.0</span>
+                    </a>
+                  </div>
+
+                  <div class="dl-card">
+                    <div class="dl-card-head">
+                      <span class="dl-badge" data-i18n="macIntelBadge">Intel Mac</span>
+                      <span class="dl-size" id="mac-intel-size" data-i18n="macIntelDmgLabel">.dmg (x64)</span>
+                    </div>
+                    <h3 data-i18n="macIntelTitle">macOS — Intel Processors</h3>
+                    <p data-i18n="macIntelDesc">Native x64 disk image for Intel-based MacBook, iMac, and Mac mini computers.</p>
+                    <a id="dl-mac-intel" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-secondary dl-btn">
+                      <span data-i18n="dlMacIntelBtn">Download for Intel Mac</span>
+                      <span class="dl-btn-ver" data-release-ver>v1.2.0</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="platform-reqs">
+                  <span id="mac-availability-note" data-i18n="macReqs">Requires macOS 12 Monterey or newer. First launch: drag AthanTime into Applications, then right-click → Open if macOS Gatekeeper asks to confirm.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Linux Panel -->
+            <div role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" hidden="until-found">
+              <div class="panel-card">
+                <div class="download-cards-grid download-cards-three">
+                  <div class="dl-card dl-card-primary">
+                    <div class="dl-card-head">
+                      <span class="dl-badge dl-badge-gold" data-i18n="recommended">Recommended</span>
+                      <span class="dl-size" id="linux-appimage-size">.AppImage</span>
+                    </div>
+                    <h3 data-i18n="linuxAppImageTitle">Universal AppImage</h3>
+                    <p data-i18n="linuxAppImageDesc">Works across Ubuntu, Fedora, Debian, Arch, Mint &amp; Pop!_OS with built-in auto-update support. Mark executable and run.</p>
+                    <a id="dl-linux-appimage" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-primary dl-btn">
+                      <span data-i18n="dlLinuxAppImageBtn">Download AppImage</span>
+                      <span class="dl-btn-ver" data-release-ver>v1.2.0</span>
+                    </a>
+                  </div>
+
+                  <div class="dl-card">
+                    <div class="dl-card-head">
+                      <span class="dl-badge">Debian / Ubuntu</span>
+                      <span class="dl-size" id="linux-deb-size">.deb</span>
+                    </div>
+                    <h3 data-i18n="linuxDebTitle">Debian / Ubuntu Package</h3>
+                    <p data-i18n="linuxDebDesc">Native package for Ubuntu, Debian, Linux Mint, and Pop!_OS. Install via Software Center or <code>sudo apt install</code>.</p>
+                    <a id="dl-linux-deb" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-secondary dl-btn">
+                      <span data-i18n="dlLinuxDebBtn">Download .deb</span>
+                      <span class="dl-btn-ver" data-release-ver>v1.2.0</span>
+                    </a>
+                  </div>
+
+                  <div class="dl-card">
+                    <div class="dl-card-head">
+                      <span class="dl-badge" data-i18n="archiveBadge">Archive</span>
+                      <span class="dl-size" id="linux-tar-size">.tar.gz</span>
+                    </div>
+                    <h3 data-i18n="linuxTarTitle">Compressed Tarball</h3>
+                    <p data-i18n="linuxTarDesc">Portable Linux archive ready to extract anywhere on 64-bit x86_64 systems.</p>
+                    <a id="dl-linux-tar" href="https://github.com/issamjrfadel/AthanTime/releases/latest" class="btn btn-secondary dl-btn">
+                      <span data-i18n="dlLinuxTarBtn">Download .tar.gz</span>
+                      <span class="dl-btn-ver" data-release-ver>v1.2.0</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="platform-reqs">
+                  <span id="linux-availability-note" data-i18n="linuxReqs">64-bit Linux (x86_64). For AppImage: run <code>chmod +x AthanTime-*.AppImage</code> before launching.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="release-footer-bar">
+            <div class="release-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="live-release-status" data-i18n="liveStatusLoading">Checking latest release version…</span>
+            </div>
+            <a href="https://github.com/issamjrfadel/AthanTime/releases" target="_blank" rel="noopener noreferrer" class="all-releases-link" data-i18n="viewAllReleases">
+              View all releases &amp; checksums →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Changelog Section -->
+    <section id="changelog" class="section" aria-labelledby="changelog-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="changelogKicker">Release History</span>
+          <h2 id="changelog-heading" class="section-title" data-i18n="changelogTitle">What's New in AthanTime</h2>
+          <p class="section-subtitle" data-i18n="changelogSubtitle">Every release is delivered automatically to installed apps with transparent release notes.</p>
+        </div>
+
+        <div class="changelog-list" id="changelog-list">
+          <!-- Populated cleanly by app.js with localized entries + live GitHub latest release notes -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section (Accessible Native <details> Accordion per Modern Web Guidance) -->
+    <section id="faq" class="section section-alt" aria-labelledby="faq-heading">
+      <div class="container faq-container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="faqKicker">Questions &amp; Answers</span>
+          <h2 id="faq-heading" class="section-title" data-i18n="faqTitle">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="accordion">
+          <details open>
+            <summary data-i18n="faq1Q">Does AthanTime work without an internet connection?</summary>
+            <div class="accordion-body">
+              <p data-i18n="faq1A">Yes. All astronomical prayer calculations, Hijri dates, HD Adhan recitations, Post-Adhan Dua, Digital Tasbih, curated Hadiths, and bundled Arabic fonts work 100% offline. Internet is only used when checking for updates, searching a new street address, or loading satellite tiles on the Qibla map.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary data-i18n="faq2Q">How do automatic updates work?</summary>
+            <div class="accordion-body">
+              <p data-i18n="faq2A">AthanTime checks for updates automatically in the background and downloads only the changed files (differential updates). When ready, a subtle banner lets you read the changelog and click "Restart &amp; Update" — it patches silently in a few seconds with no setup wizard and preserves all your settings.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary data-i18n="faq3Q">How does automatic PC audio muting work during the Adhan?</summary>
+            <div class="accordion-body">
+              <p data-i18n="faq3A">On Windows, when the Adhan or Post-Adhan Dua begins, AthanTime's lightweight helper temporarily mutes active audio sessions from other apps (browsers, music players, games, and Wallpaper Engine) and restores them immediately when recitation finishes or is stopped. You can toggle this anytime in Settings → Adhan &amp; Audio.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary data-i18n="faq4Q">Why does Windows SmartScreen or macOS Gatekeeper show a warning on first install?</summary>
+            <div class="accordion-body">
+              <p data-i18n="faq4A">AthanTime is a free, open-source community project built without a paid commercial code-signing certificate. On Windows, click "More info" → "Run anyway" in SmartScreen. On macOS, right-click AthanTime in Applications and choose "Open". All installers are built automatically in public CI directly from the source code.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary data-i18n="faq5Q">Is my location and prayer data kept private?</summary>
+            <div class="accordion-body">
+              <p data-i18n="faq5A">Completely private. Your coordinates, address, Dhikr counts, and preferences are stored strictly locally on your computer. AthanTime has zero ads, zero analytics trackers, and zero user accounts.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./icon.png" alt="" width="28" height="28" loading="lazy" class="brand-icon">
+        <div>
+          <strong data-i18n="brandName">AthanTime</strong>
+          <p data-i18n="footerTagline">Free &amp; open-source Islamic prayer times desktop application (MIT License).</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#download" data-i18n="navDownload">Download</a>
+        <a href="#changelog" data-i18n="navChangelog">Changelog</a>
+        <a href="https://github.com/issamjrfadel/AthanTime" target="_blank" rel="noopener noreferrer" data-i18n="footerSource">Source Code</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

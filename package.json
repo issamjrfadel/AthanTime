@@ -1,6 +1,6 @@
 {
   "name": "athantime",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Cross-platform Islamic Prayer Times & Adhan Desktop Application for Windows, Linux, and macOS",
   "main": "electron/main.cjs",
   "author": {
@@ -11,7 +11,7 @@
     "type": "git",
     "url": "https://github.com/issamjrfadel/AthanTime.git"
   },
-  "homepage": "https://github.com/issamjrfadel/AthanTime#readme",
+  "homepage": "https://issamjrfadel.github.io/AthanTime/",
   "license": "MIT",
   "type": "commonjs",
   "scripts": {
@@ -57,7 +57,7 @@
         "provider": "github",
         "owner": "issamjrfadel",
         "repo": "AthanTime",
-        "releaseType": "release"
+        "releaseType": "draft"
       }
     ],
     "directories": {
@@ -75,18 +75,18 @@
       "tools/**/*",
       "package.json"
     ],
-    "extraResources": [
-      {
-        "from": "tools/audio-muter.exe",
-        "to": "tools/audio-muter.exe"
-      }
-    ],
     "win": {
       "target": [
         "nsis",
         "portable"
       ],
-      "icon": "public/icon.ico"
+      "icon": "public/icon.ico",
+      "extraResources": [
+        {
+          "from": "tools/audio-muter.exe",
+          "to": "tools/audio-muter.exe"
+        }
+      ]
     },
     "nsis": {
       "oneClick": false,
@@ -98,8 +98,20 @@
     },
     "mac": {
       "target": [
-        "dmg",
-        "zip"
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
       ],
       "category": "public.app-category.lifestyle",
       "icon": "public/icon.png"

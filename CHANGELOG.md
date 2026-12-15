@@ -2,6 +2,12 @@
 
 All notable changes to **AthanTime** are documented in this file.
 
+## [1.2.1] - 2026-12-15
+### macOS & Linux Releases + Official Website
+- Added automated macOS (Apple Silicon & Intel .dmg/.zip) and Linux (.AppImage, .deb, .tar.gz) builds alongside Windows
+- Launched the bilingual AthanTime landing website with live cross-platform downloads
+- Improved atomic draft-to-release publishing so updates only appear once all platform installers are ready
+
 ## [1.2.0] - 2026-12-15
 ### Arabic Font Clarity, Translation Review & Font Size Setting
 - Upgraded Arabic UI typography to bundled offline IBM Plex Sans Arabic (with Amiri preserved for large Hadith, Dua, and Dhikr calligraphy) and disabled letter-spacing in RTL for crisp legibility

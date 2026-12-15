@@ -7,15 +7,58 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing version tag to publish (leave empty to use package.json version)'
+        description: 'Existing version tag to build & publish (e.g. v1.2.0; leave empty for main)'
         required: false
 
 permissions:
   contents: write
 
 jobs:
-  release-windows:
-    name: Build & Publish Windows Installer
+  prepare-release:
+    name: Prepare Draft GitHub Release
+    runs-on: ubuntu-latest
+    outputs:
+      ref: ${{ steps.meta.outputs.ref }}
+      tag: ${{ steps.meta.outputs.tag }}
+      version: ${{ steps.meta.outputs.version }}
+    steps:
+      - name: Checkout repository (SHA-256 compatible)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          REF="${{ inputs.tag || github.ref_name }}"
+          git -c advice.detachedHead=false clone --depth 1 --branch "$REF" "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" .
+
+      - name: Create or update draft release with changelog notes
+        id: meta
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          REF="${{ inputs.tag || github.ref_name }}"
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v${VERSION}"
+          echo "ref=${REF}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+          node -e '
+            const fs = require("fs");
+            const version = process.argv[1];
+            const md = fs.readFileSync("CHANGELOG.md", "utf8");
+            const escaped = version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const re = new RegExp(`^## \\[${escaped}\\][^\\r\\n]*\\r?\\n([\\s\\S]*?)(?=^## \\[|$)`, "m");
+            const m = md.match(re);
+            const body = m ? m[1].trim() : `Release AthanTime v${version}`;
+            fs.writeFileSync("/tmp/release-notes.md", body, "utf8");
+          ' "$VERSION"
+
+          if ! gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release create "$TAG" --draft --repo "${{ github.repository }}" --title "AthanTime v${VERSION}" --notes-file /tmp/release-notes.md
+          fi
+
+  build-windows:
+    name: Build Windows (Setup & Portable)
+    needs: prepare-release
     runs-on: windows-latest
     steps:
       - name: Checkout repository (SHA-256 compatible)
@@ -23,8 +66,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $ref = "${{ inputs.tag || github.ref_name }}"
-          git -c advice.detachedHead=false clone --depth 1 --branch $ref "https://x-access-token:${env:GH_TOKEN}@github.com/${{ github.repository }}.git" .
+          git -c advice.detachedHead=false clone --depth 1 --branch "${{ needs.prepare-release.outputs.ref }}" "https://x-access-token:${env:GH_TOKEN}@github.com/${{ github.repository }}.git" .
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -41,31 +83,75 @@ jobs:
       - name: Build frontend bundle
         run: npm run build
 
-      - name: Create GitHub Release with changelog notes
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          $pkg = Get-Content package.json -Raw | ConvertFrom-Json
-          $version = $pkg.version
-          $tag = "v$version"
-          $changelog = Get-Content CHANGELOG.md -Raw
-          $pattern = "(?ms)^## \[$([regex]::Escape($version))\][^\r\n]*\r?\n(.*?)(?=^## \[|\z)"
-          $match = [regex]::Match($changelog, $pattern)
-          $body = if ($match.Success) { $match.Groups[1].Value.Trim() } else { "Release AthanTime v$version" }
-          $bodyFile = Join-Path $env:RUNNER_TEMP "release-notes.md"
-          Set-Content -Path $bodyFile -Value $body -Encoding UTF8
-
-          # Pre-create as a DRAFT release so:
-          # 1. electron-builder's parallel uploads all attach to one release (no duplicates)
-          # 2. Users never see an incomplete release before latest.yml finishes uploading
-          # 3. electron-builder (releaseType: "release") publishes it once all assets are uploaded
-          gh release view $tag --repo "${{ github.repository }}" *> $null
-          if ($LASTEXITCODE -ne 0) {
-            gh release create $tag --draft --repo "${{ github.repository }}" --title "AthanTime v$version" --notes-file $bodyFile
-          }
-
-      - name: Build & publish Windows installer to GitHub Releases
+      - name: Package & upload Windows installers
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npx electron-builder --win --publish always
+
+  build-macos:
+    name: Build macOS (Apple Silicon & Intel)
+    needs: prepare-release
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository (SHA-256 compatible)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git -c advice.detachedHead=false clone --depth 1 --branch "${{ needs.prepare-release.outputs.ref }}" "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" .
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build frontend bundle
+        run: npm run build
+
+      - name: Package & upload macOS installers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: npx electron-builder --mac --publish always
+
+  build-linux:
+    name: Build Linux (AppImage, deb, tar.gz)
+    needs: prepare-release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (SHA-256 compatible)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git -c advice.detachedHead=false clone --depth 1 --branch "${{ needs.prepare-release.outputs.ref }}" "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" .
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build frontend bundle
+        run: npm run build
+
+      - name: Package & upload Linux packages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx electron-builder --linux --publish always
+
+  publish-release:
+    name: Publish Multi-Platform Release
+    needs: [prepare-release, build-windows, build-macos, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish GitHub Release atomically
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release edit "${{ needs.prepare-release.outputs.tag }}" --repo "${{ github.repository }}" --draft=false

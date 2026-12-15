@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.2.1",
+    "date": "2026-12-15",
+    "title": "macOS & Linux Releases + Official Website",
+    "titleAr": "إصدارات ماك ولينكس والموقع الرسمي للتطبيق",
+    "changes": [
+      "Added automated macOS (Apple Silicon & Intel .dmg/.zip) and Linux (.AppImage, .deb, .tar.gz) builds alongside Windows",
+      "Launched the bilingual AthanTime landing website with live cross-platform downloads",
+      "Improved atomic draft-to-release publishing so updates only appear once all platform installers are ready"
+    ],
+    "changesAr": [
+      "إضافة حزم التحميل التلقائية لنظامي macOS (Apple Silicon وIntel) وLinux (.AppImage و.deb و.tar.gz) إلى جانب ويندوز",
+      "إطلاق الموقع الرسمي لتطبيق AthanTime باللغتين العربية والإنجليزية مع روابط تحميل مباشرة لجميع الأنظمة",
+      "تحسين آلية نشر التحديثات لضمان عدم ظهور الإصدار إلا بعد جاهزية كافة ملفات التثبيت"
+    ]
+  },
+  {
     "version": "1.2.0",
     "date": "2026-12-15",
     "title": "Arabic Font Clarity, Translation Review & Font Size Setting",
