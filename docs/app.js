@@ -411,7 +411,7 @@ function updateHeroButton() {
   const heroBtn = document.getElementById('hero-primary-download');
   const heroLabel = document.getElementById('hero-download-label');
   const isAr = currentLang === 'ar';
-  const ver = releaseData?.version || '1.2.0';
+  const ver = releaseData?.version || '1.2.1';
 
   const map = {
     windows: {
@@ -454,8 +454,8 @@ function updateLiveStatusText() {
       : `Latest verified release: v${releaseData.version}${dateStr ? ` (released ${dateStr})` : ''}`;
   } else {
     statusEl.textContent = isAr
-      ? 'الإصدار الحالي: v1.2.0 — متاح لجميع أنظمة سطح المكتب'
-      : 'Current release: v1.2.0 — Available for Windows, macOS & Linux';
+      ? 'الإصدار الحالي: v1.2.1 — متاح لجميع أنظمة سطح المكتب'
+      : 'Current release: v1.2.1 — Available for Windows, macOS & Linux';
   }
 }
 
@@ -477,7 +477,7 @@ function applyLanguage(lang) {
   if (toggleLabel) toggleLabel.textContent = isAr ? 'English' : 'العربية';
 
   const heroVerText = document.getElementById('hero-version-text');
-  const ver = releaseData?.version || '1.2.0';
+  const ver = releaseData?.version || '1.2.1';
   if (heroVerText) {
     heroVerText.textContent = isAr ? `الإصدار ${ver}` : `Version ${ver}`;
   }
@@ -613,7 +613,7 @@ async function fetchLatestRelease() {
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
-    const version = String(json.tag_name || json.name || '1.2.0').replace(/^v/i, '');
+    const version = String(json.tag_name || json.name || '1.2.1').replace(/^v/i, '');
     releaseData = {
       version,
       name: json.name,
