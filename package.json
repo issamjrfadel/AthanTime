@@ -17,6 +17,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "test": "node --test tests/*.test.mjs",
     "build:tools": "powershell -Command \"& 'C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe' /nologo /optimize+ /platform:x64 /out:tools\\audio-muter.exe tools\\audio-muter.cs\"",
     "preview": "vite preview",
     "start": "electron .",

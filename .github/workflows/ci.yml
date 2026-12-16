@@ -1,0 +1,84 @@
+name: CI — Tests & Build Verification
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build-linux:
+    name: Test & Build (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (SHA-256 compatible)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init --object-format=sha256
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git fetch --depth 1 origin "${{ github.ref }}"
+          git -c advice.detachedHead=false checkout FETCH_HEAD
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit & integrity tests
+        run: npm test
+
+      - name: Build Vite production bundle
+        run: npm run build
+
+      - name: Verify Electron Linux packaging (dry run)
+        run: npx electron-builder --linux --dir --publish never
+
+  test-and-build-windows:
+    name: Test & Build (Windows)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository (SHA-256 compatible)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init --object-format=sha256
+          git remote add origin "https://x-access-token:${env:GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git fetch --depth 1 origin "${{ github.ref }}"
+          git -c advice.detachedHead=false checkout FETCH_HEAD
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit & integrity tests
+        run: npm test
+
+      - name: Compile Windows audio-muter helper
+        run: npm run build:tools
+
+      - name: Build Vite production bundle
+        run: npm run build
+
+      - name: Verify Electron Windows packaging (dry run)
+        run: npx electron-builder --win --dir --publish never
