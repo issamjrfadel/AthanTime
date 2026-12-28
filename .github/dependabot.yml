@@ -1,36 +1,35 @@
 version: 2
 updates:
-  # Keep npm dependencies (Electron, React, Vite, Tailwind, Adhan, etc.) updated weekly
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
-      day: "monday"
     open-pull-requests-limit: 10
     commit-message:
       prefix: "chore(deps)"
     groups:
-      production-minor-and-patch:
-        dependency-type: "production"
-        update-types:
-          - "minor"
-          - "patch"
-      development-minor-and-patch:
-        dependency-type: "development"
-        update-types:
-          - "minor"
-          - "patch"
+      npm-dependencies:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      npm-security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
-  # Keep GitHub Actions workflows updated weekly
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
-      day: "monday"
     open-pull-requests-limit: 5
     commit-message:
       prefix: "chore(ci)"
     groups:
       github-actions:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      github-actions-security-updates:
+        applies-to: security-updates
         patterns:
           - "*"
